@@ -6,7 +6,8 @@ from pathlib import Path
 
 import bpy
 
-OUT = Path(r"E:/Codes/AI Video/06_Render_Outputs/thakur_child_finished.glb")
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "06_Render_Outputs" / "thakur_child_finished.glb"
 
 # glTF 2.0-compatible Principled BSDF colors matching Divine Glow in a Village Garden.png
 GLTF_PALETTE = {

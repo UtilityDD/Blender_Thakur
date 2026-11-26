@@ -21,7 +21,8 @@ except ImportError:
     print("This script is designed to run inside Blender 5.3 via: blender -b -P build_ghibli_npr_character.py")
     sys.exit(0)
 
-OUTPUT_BLEND_PATH = Path("E:/Codes/AI Video/01_3D_Models/Base_Meshes/thakur_child_master_3d.blend")
+ROOT = Path(__file__).resolve().parent.parent
+OUTPUT_BLEND_PATH = ROOT / "01_3D_Models" / "Base_Meshes" / "thakur_child_master_3d.blend"
 OUTPUT_BLEND_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 

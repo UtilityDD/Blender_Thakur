@@ -10,7 +10,7 @@ from pathlib import Path
 
 import bpy
 
-ROOT = Path(r"E:/Codes/AI Video")
+ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "09_Automation_Scripts"
 BLEND = ROOT / "01_3D_Models" / "Base_Meshes" / "thakur_child_finished.blend"
 PREVIEWS = ROOT / "06_Render_Outputs" / "Previews"

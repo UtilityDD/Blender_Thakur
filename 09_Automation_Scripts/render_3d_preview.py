@@ -25,8 +25,9 @@ except ImportError:
     print("Run inside Blender 5.3: blender -b scene.blend -P render_3d_preview.py")
     sys.exit(0)
 
-BLEND_FILE = Path("E:/Codes/AI Video/01_3D_Models/Base_Meshes/thakur_child_master_3d.blend")
-PREVIEWS_DIR = Path("E:/Codes/AI Video/06_Render_Outputs/Previews")
+ROOT = Path(__file__).resolve().parent.parent
+BLEND_FILE = ROOT / "01_3D_Models" / "Base_Meshes" / "thakur_child_master_3d.blend"
+PREVIEWS_DIR = ROOT / "06_Render_Outputs" / "Previews"
 PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
 
 
