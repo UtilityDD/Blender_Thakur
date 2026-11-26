@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balak Thakur — 3D model</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #c6d3a4; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hud {
+    position: fixed; left: 16px; bottom: 16px;
+    color: #2a2418; font: 14px/1.4 "Segoe UI", sans-serif;
+    background: rgba(255, 248, 230, 0.88);
+    border-radius: 10px; padding: 10px 14px;
+  }
+  #hud b { display: block; font-size: 15px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud"><b>Balak Thakur</b>Drag to turn. Scroll to zoom.</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xc6d3a4);
+scene.add(new THREE.AmbientLight(0xfff4e0, 0.85));
+const key = new THREE.DirectionalLight(0xfff1d6, 2.2);
+key.position.set(2.2, 4.5, 3.2);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffc56a, 1.6);
+rim.position.set(-1.2, 3.2, -2.4);
+scene.add(rim);
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.01, 100);
+camera.position.set(0.15, 0.85, 2.4);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.45, 0);
+controls.enableDamping = true;
+
+const hud = document.getElementById("hud");
+const loader = new GLTFLoader();
+loader.load("thakur_child_finished.glb", (gltf) => {
+  const root = gltf.scene;
+  scene.add(root);
+  const box = new THREE.Box3();
+  root.traverse((obj) => {
+    if (obj.isMesh && obj.name.startsWith("Thakur_")) box.expandByObject(obj);
+  });
+  if (box.isEmpty()) box.setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  controls.target.copy(center);
+  const dist = Math.max(size.x, size.y, size.z) * 2.6;
+  camera.position.set(center.x + dist * 0.35, center.y + size.y * 0.12, center.z + dist);
+  hud.innerHTML = "<b>Balak Thakur</b>Drag to turn. Scroll to zoom. Span "
+    + size.x.toFixed(2) + " / " + size.y.toFixed(2) + " / " + size.z.toFixed(2);
+  camera.near = dist / 200;
+  camera.far = dist * 20;
+  camera.updateProjectionMatrix();
+  controls.update();
+  hud.innerHTML = "<b>Balak Thakur</b>Drag to turn. Scroll to zoom.";
+}, undefined, (err) => {
+  hud.innerHTML = "<b>Could not load the model.</b>" + err;
+});
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+(function tick() {
+  requestAnimationFrame(tick);
+  controls.update();
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

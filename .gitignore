@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Blender auto-backups
+*.blend1
+*.blend2
+*.blend@
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
