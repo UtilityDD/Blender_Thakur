@@ -512,127 +512,331 @@ def _build_mat():
         _assign_material(ring, ring_m)
 
 
+def _banana_frond_mesh(name, length=1.25, width=0.28, arch=0.38, segs_u=16, segs_v=8):
+    """Sculpted 3D arched banana leaf frond with central midrib and soft ribbed blade."""
+    bm = bmesh.new()
+    grid = []
+    for j in range(segs_u):
+        u = j / (segs_u - 1)  # 0 = stem base, 1 = tapered tip
+        # Graceful upward-then-drooping arch
+        y_len = u * length
+        z_arch = math.sin(u * math.pi * 0.78) * arch - (u ** 2.4) * (arch * 0.45)
+        # Tapered banana leaf blade width (narrow stem -> wide mid-blade -> pointed tip)
+        w_prof = math.sin(min(1.0, max(0.0, (u - 0.08) / 0.92)) * math.pi) ** 0.75
+        half_w = width * 0.5 * (0.08 + 0.92 * w_prof)
+        row = []
+        for i in range(segs_v):
+            v = (i / (segs_v - 1)) * 2.0 - 1.0  # -1..+1 across leaf width
+            x = v * half_w
+            # Gentle V-trough along midrib + subtle transverse banana-leaf ribs
+            trough = abs(v) * 0.022 * w_prof
+            rib = 0.005 * math.sin(u * 26.0) * abs(v) * w_prof
+            row.append(bm.verts.new((x, y_len, z_arch + trough + rib)))
+        grid.append(row)
+    for j in range(segs_u - 1):
+        for i in range(segs_v - 1):
+            bm.faces.new((grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]))
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    mesh = bpy.data.meshes.new(name + "_Mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    return mesh
+
+
+def _foliage_cluster_mesh(name, radius=0.32, seed=1):
+    """Organic bumpy Studio Ghibli foliage bush/canopy puff."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=12, radius=radius)
+    for v in bm.verts:
+        nx, ny, nz = v.co.x / radius, v.co.y / radius, v.co.z / radius
+        bump = (
+            1.0
+            + 0.16 * math.sin(nx * 4.5 + seed) * math.cos(ny * 4.2 - seed)
+            + 0.12 * math.sin(nz * 5.0 + seed * 1.7)
+        )
+        v.co = (v.co.x * bump, v.co.y * bump, v.co.z * bump * 0.85)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    mesh = bpy.data.meshes.new(name + "_Mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    return mesh
+
+
 def _build_garden():
+    """Rich Studio Ghibli Bengal village garden matching Divine Glow in a Village Garden.png:
+    - Foreground segmented bamboo pillars (left & right)
+    - Lush 3D arched banana tree fronds (left)
+    - Traditional bamboo & thatched-roof hut on raised earthen plinth with steps (right)
+    - Overhanging mango tree with golden-yellow mangoes (upper right)
+    - Midground bamboo garden fence & sunlit bush foliage clusters
+    - Radial golden divine sunbeams & floating golden bokeh motes
+    """
     col = _garden_collection()
     earth = _principled("M_Earth", EARTH_RGB, roughness=0.95, specular=0.08)
+    plinth_m = _principled("M_Plinth_Earth", (0.58, 0.44, 0.25), roughness=0.92, specular=0.06)
     bamboo = _principled("M_Bamboo", BAMBOO_RGB, roughness=0.62, specular=0.18)
+    fence_m = _principled("M_Bamboo_Fence", (0.58, 0.46, 0.24), roughness=0.72, specular=0.12)
     node_m = _principled("M_Bamboo_Node", BAMBOO_NODE_RGB, roughness=0.7, specular=0.12)
     thatch = _principled("M_Thatch", THATCH_RGB, roughness=0.9, specular=0.08)
     door_m = _principled("M_Door", DOOR_RGB, roughness=0.8, specular=0.1)
     leaf = _principled("M_Leaf", LEAF_RGB, roughness=0.55, specular=0.15)
+    banana_m = _principled("M_Banana_Leaf", (0.42, 0.66, 0.18), roughness=0.45, specular=0.18)
     leaf_deep = _principled("M_Leaf_Deep", LEAF_DEEP_RGB, roughness=0.6, specular=0.12)
+    bark_m = _principled("M_Tree_Bark", (0.34, 0.24, 0.14), roughness=0.9, specular=0.06)
+    mango_m = _principled("M_Mango_Fruit", (0.95, 0.72, 0.18), roughness=0.35, specular=0.25)
     backdrop_m = _principled("M_Backdrop", BACKDROP_RGB, roughness=1.0, specular=0.0)
+    sunbeam_m = _principled("M_Sunbeam", (1.0, 0.94, 0.62), roughness=1.0, specular=0.0)
+    bokeh_m = _principled("M_Bokeh", (1.0, 0.95, 0.65), roughness=1.0, specular=0.0)
 
+    # 1. Courtyard earthen ground
     ground = _ensure_mesh(
         "Garden_Ground",
         col,
-        lambda: _plane_mesh("Garden_Ground", 8.0, 8.0),
+        lambda: _plane_mesh("Garden_Ground", 10.0, 10.0),
     )
-    ground.location = (0.0, 0.0, 0.0)
+    ground.location = (0.0, 0.5, 0.0)
     ground.rotation_euler = (0.0, 0.0, 0.0)
     ground.scale = (1.0, 1.0, 1.0)
     _assign_material(ground, earth)
 
-    _bamboo_post(col, "Garden_Bamboo_L", -1.3, -0.2, bamboo, node_m)
-    _bamboo_post(col, "Garden_Bamboo_R", 1.3, -0.2, bamboo, node_m)
-    _build_hut(col, bamboo, thatch, door_m)
-    _build_leaves(col, leaf, leaf_deep)
+    # 2. Foreground framing bamboo posts (clearly framing left & right edges like reference)
+    _bamboo_post(col, "Garden_Bamboo_L", -0.82, -0.20, bamboo, node_m, radius=0.048)
+    _bamboo_post(col, "Garden_Bamboo_R", 0.86, -0.18, bamboo, node_m, radius=0.050)
 
-    # Vertical foliage wall. Plane normal +Z, rotated +90 X, faces the camera (-Y).
+    # 3. Traditional Bengal bamboo & thatch hut on raised earthen plinth (right)
+    _build_hut(col, bamboo, node_m, thatch, door_m, plinth_m)
+
+    # 4. Lush 3D arched banana tree fronds (left)
+    _build_banana_grove(col, banana_m, leaf_deep, bark_m)
+
+    # 5. Overhanging mango tree with golden-yellow mangoes (upper right)
+    _build_mango_tree(col, bark_m, leaf, leaf_deep, mango_m)
+
+    # 6. Midground bamboo garden fence & lush sunlit foliage bushes
+    _build_fence_and_bushes(col, fence_m, leaf, leaf_deep)
+
+    # 7. Radial golden divine sunbeams & floating bokeh dust motes
+    _build_sunbeams_and_bokeh(col, sunbeam_m, bokeh_m)
+
+    # 8. Soft sunlit watercolor foliage backdrop
     drop = _ensure_mesh(
         "Garden_Backdrop",
         col,
-        lambda: _plane_mesh("Garden_Backdrop", 7.5, 3.4),
+        lambda: _plane_mesh("Garden_Backdrop", 9.5, 4.5),
     )
-    drop.location = (0.0, 2.5, 1.7)
+    drop.location = (0.0, 3.2, 2.0)
     drop.rotation_euler = (math.radians(90.0), 0.0, 0.0)
     drop.scale = (1.0, 1.0, 1.0)
     _assign_material(drop, backdrop_m)
 
 
-def _bamboo_post(col, name, x, y, bamboo, node_m):
+def _bamboo_post(col, name, x, y, bamboo, node_m, radius=0.052, height=2.4):
     post = _ensure_mesh(
         name,
         col,
-        lambda: _cylinder_mesh(name, 0.045, 2.2, 12),
+        lambda: _cylinder_mesh(name, radius, height, 18),
     )
-    post.location = (x, y, 1.1)
+    post.location = (x, y, height * 0.5)
     post.rotation_euler = (0.0, 0.0, 0.0)
     post.scale = (1.0, 1.0, 1.0)
     _assign_material(post, bamboo)
+    _shade_smooth(post)
 
-    for index, z in enumerate((0.40, 0.90, 1.40, 1.90)):
+    for index, z in enumerate((0.26, 0.68, 1.12, 1.56, 2.00)):
+        if z > height - 0.1:
+            continue
         node_name = "%s_Node_%d" % (name, index)
         node = _ensure_mesh(
             node_name,
             col,
-            lambda n=node_name: _torus_mesh(n, 0.060, 0.012, 12, 6),
+            lambda n=node_name, r=radius * 1.12: _torus_mesh(n, r, radius * 0.18, 16, 8),
         )
         node.location = (x, y, z)
         node.rotation_euler = (0.0, 0.0, 0.0)
         node.scale = (1.0, 1.0, 0.55)
         _assign_material(node, node_m)
+        _shade_smooth(node)
 
 
-def _build_hut(col, bamboo, thatch, door_m):
-    # Viewer's right when the camera looks from -Y.
-    wall = _ensure_mesh(
-        "Garden_Hut_Wall",
-        col,
-        lambda: _box_mesh("Garden_Hut_Wall", 1.30, 0.95, 1.05),
-    )
-    wall.location = (1.6, 1.2, 0.525)
-    wall.rotation_euler = (0.0, 0.0, 0.0)
-    wall.scale = (1.0, 1.0, 1.0)
+def _build_hut(col, bamboo, node_m, thatch, door_m, plinth_m):
+    """Authentic Bengal bamboo-and-thatch hut on a raised earthen plinth with steps (right)."""
+    # Raised earthen plinth
+    plinth = _ensure_mesh("Garden_Hut_Plinth", col, lambda: _box_mesh("Garden_Hut_Plinth", 1.55, 1.45, 0.24))
+    plinth.location = (1.62, 1.15, 0.12)
+    _assign_material(plinth, plinth_m)
+
+    # Two earthen steps on the left-front corner of the plinth (matching reference)
+    step1 = _ensure_mesh("Garden_Hut_Step_1", col, lambda: _box_mesh("Garden_Hut_Step_1", 0.36, 0.34, 0.11))
+    step1.location = (0.82, 0.72, 0.055)
+    _assign_material(step1, plinth_m)
+
+    step2 = _ensure_mesh("Garden_Hut_Step_2", col, lambda: _box_mesh("Garden_Hut_Step_2", 0.24, 0.28, 0.17))
+    step2.location = (0.94, 0.74, 0.085)
+    _assign_material(step2, plinth_m)
+
+    # Woven bamboo hut walls
+    wall = _ensure_mesh("Garden_Hut_Wall", col, lambda: _box_mesh("Garden_Hut_Wall", 1.18, 1.15, 1.18))
+    wall.location = (1.76, 1.18, 0.83)
     _assign_material(wall, bamboo)
 
-    roof = _ensure_mesh(
-        "Garden_Hut_Roof",
-        col,
-        lambda: _cone_mesh("Garden_Hut_Roof", 0.98, 0.52, 10),
-    )
-    roof.location = (1.6, 1.2, 1.28)
-    roof.rotation_euler = (0.0, 0.0, 0.0)
-    roof.scale = (1.0, 1.0, 1.0)
+    # Veranda bamboo corner posts resting on the plinth
+    _bamboo_post(col, "Garden_Hut_Post_1", 0.96, 0.56, bamboo, node_m, radius=0.028, height=1.22)
+    _bamboo_post(col, "Garden_Hut_Post_2", 1.24, 0.56, bamboo, node_m, radius=0.032, height=1.24)
+    _bamboo_post(col, "Garden_Hut_Post_3", 1.04, 1.28, bamboo, node_m, radius=0.028, height=1.22)
+
+    # Sloped overhanging straw thatch roof (pitched toward viewer-left like reference)
+    roof = _ensure_mesh("Garden_Hut_Roof", col, lambda: _box_mesh("Garden_Hut_Roof", 1.85, 1.75, 0.16))
+    roof.location = (1.42, 1.05, 1.46)
+    roof.rotation_euler = (math.radians(6.0), math.radians(-26.0), math.radians(-6.0))
     _assign_material(roof, thatch)
 
-    door = _ensure_mesh(
-        "Garden_Hut_Door",
-        col,
-        lambda: _box_mesh("Garden_Hut_Door", 0.36, 0.04, 0.62),
-    )
-    door.location = (1.6, 0.70, 0.36)
-    door.rotation_euler = (0.0, 0.0, 0.0)
-    door.scale = (1.0, 1.0, 1.0)
-    _assign_material(door, door_m)
-
-    step = _ensure_mesh(
-        "Garden_Hut_Step",
-        col,
-        lambda: _box_mesh("Garden_Hut_Step", 0.70, 0.32, 0.08),
-    )
-    step.location = (1.6, 0.58, 0.04)
-    step.rotation_euler = (0.0, 0.0, 0.0)
-    step.scale = (1.0, 1.0, 1.0)
-    _assign_material(step, bamboo)
+    # Secondary lower thatch eaves layer for lush hand-drawn thickness
+    eaves = _ensure_mesh("Garden_Hut_Eaves", col, lambda: _box_mesh("Garden_Hut_Eaves", 1.92, 1.82, 0.08))
+    eaves.location = (1.38, 1.02, 1.38)
+    eaves.rotation_euler = (math.radians(6.0), math.radians(-26.0), math.radians(-6.0))
+    _assign_material(eaves, door_m)
 
 
-def _build_leaves(col, leaf, leaf_deep):
-    # Large cards behind and to the viewer's left. No image textures.
-    cards = [
-        ("Garden_Leaf_1", (-1.55, 1.20, 1.20), (70, 8, 28), (0.42, 0.95, 1.0), leaf),
-        ("Garden_Leaf_2", (-1.85, 0.35, 1.15), (66, -14, -24), (0.38, 0.82, 1.0), leaf_deep),
-        ("Garden_Leaf_3", (-0.75, 1.70, 1.40), (58, 16, 48), (0.48, 1.05, 1.0), leaf),
-        ("Garden_Leaf_4", (-2.15, 1.40, 1.45), (78, 6, -8), (0.36, 0.78, 1.0), leaf_deep),
-        ("Garden_Leaf_5", (-0.20, 1.90, 1.25), (62, -10, 18), (0.40, 0.90, 1.0), leaf),
+def _build_banana_grove(col, banana_m, leaf_deep, bark_m):
+    """Lush 3D curved banana tree stem and fanning fronds framing the left side of the shot."""
+    stem = _ensure_mesh("Garden_Banana_Stem", col, lambda: _cylinder_mesh("Garden_Banana_Stem", 0.075, 0.95, 14))
+    stem.location = (-0.94, 0.32, 0.45)
+    stem.rotation_euler = (math.radians(4.0), math.radians(-8.0), 0.0)
+    _assign_material(stem, leaf_deep)
+    _shade_smooth(stem)
+
+    # 7 gracefully arched banana fronds fanning across the left & upper-left behind the bamboo pillar
+    fronds = [
+        ("Garden_Banana_1", (-0.92, 0.28, 0.62), (22, -16, -68), 1.15, 0.26, 0.34, banana_m),
+        ("Garden_Banana_2", (-0.90, 0.30, 0.72), (16, -8, -42), 1.12, 0.25, 0.38, banana_m),
+        ("Garden_Banana_3", (-0.94, 0.34, 0.78), (12, 6, -15), 1.05, 0.24, 0.34, banana_m),
+        ("Garden_Banana_4", (-0.96, 0.36, 0.54), (26, -20, -88), 1.05, 0.24, 0.28, leaf_deep),
+        ("Garden_Banana_5", (-0.98, 0.38, 0.68), (18, 16, 22), 1.02, 0.23, 0.30, leaf_deep),
+        ("Garden_Banana_6", (-0.88, 0.42, 0.48), (30, -10, -108), 0.95, 0.22, 0.24, banana_m),
+        ("Garden_Banana_7", (-1.04, 0.22, 0.40), (32, -26, -54), 0.98, 0.22, 0.26, leaf_deep),
     ]
-    for name, loc, rot_deg, scale, mat in cards:
-        card = _ensure_mesh(name, col, lambda n=name: _plane_mesh(n, 1.0, 1.0))
-        card.location = loc
-        card.rotation_euler = tuple(math.radians(v) for v in rot_deg)
-        card.scale = scale
-        _assign_material(card, mat)
-        _shade_smooth(card)
+    for name, loc, rot_deg, flen, fw, farch, mat in fronds:
+        f = _ensure_mesh(
+            name,
+            col,
+            lambda n=name, l=flen, w=fw, a=farch: _banana_frond_mesh(n, l, w, a),
+        )
+        f.location = loc
+        f.rotation_euler = tuple(math.radians(v) for v in rot_deg)
+        _assign_material(f, mat)
+        _shade_smooth(f)
+
+
+def _build_mango_tree(col, bark_m, leaf, leaf_deep, mango_m):
+    """Overhanging mango tree on the upper right with lush canopy & golden mangoes."""
+    trunk = _ensure_mesh("Garden_Mango_Trunk", col, lambda: _cylinder_mesh("Garden_Mango_Trunk", 0.095, 1.65, 14))
+    trunk.location = (0.96, 1.35, 0.80)
+    trunk.rotation_euler = (math.radians(-6.0), math.radians(-16.0), 0.0)
+    _assign_material(trunk, bark_m)
+    _shade_smooth(trunk)
+
+    # Canopy foliage clusters overhanging upper right inside Hero camera frame
+    canopy_specs = [
+        ("Garden_Canopy_1", (0.44, 0.85, 1.08), 0.28, 1, leaf),
+        ("Garden_Canopy_2", (0.72, 0.78, 1.15), 0.32, 2, leaf_deep),
+        ("Garden_Canopy_3", (0.20, 0.96, 1.12), 0.24, 3, leaf),
+        ("Garden_Canopy_4", (0.60, 1.05, 0.96), 0.26, 4, leaf_deep),
+        ("Garden_Canopy_5", (0.95, 0.85, 1.10), 0.30, 5, leaf),
+        ("Garden_Canopy_6", (0.34, 1.08, 0.94), 0.22, 6, leaf),
+    ]
+    for name, loc, rad, seed, mat in canopy_specs:
+        c = _ensure_mesh(name, col, lambda n=name, r=rad, s=seed: _foliage_cluster_mesh(n, r, s))
+        c.location = loc
+        _assign_material(c, mat)
+        _shade_smooth(c)
+
+    # 8 hanging golden-yellow mangoes peeking cleanly from the upper-right canopy
+    mango_locs = [
+        (0.28, 0.72, 0.96),
+        (0.40, 0.68, 0.86),
+        (0.52, 0.72, 0.94),
+        (0.64, 0.70, 0.82),
+        (0.48, 0.78, 0.79),
+        (0.74, 0.74, 0.92),
+        (0.35, 0.82, 0.90),
+        (0.58, 0.76, 1.02),
+    ]
+    for idx, loc in enumerate(mango_locs, start=1):
+        mname = "Garden_Mango_%d" % idx
+        m = _ensure_mesh(mname, col, lambda n=mname: _foliage_cluster_mesh(n, 0.032, idx))
+        m.location = loc
+        m.scale = (0.78, 0.78, 1.28)
+        _assign_material(m, mango_m)
+        _shade_smooth(m)
+
+
+def _build_fence_and_bushes(col, fence_m, leaf, leaf_deep):
+    """Midground bamboo garden fence (right) and sunlit layered village bushes (left/center)."""
+    # Traditional bamboo fence behind the right courtyard
+    fence_panel = _ensure_mesh("Garden_Fence_Panel", col, lambda: _box_mesh("Garden_Fence_Panel", 1.35, 0.04, 0.62))
+    fence_panel.location = (0.85, 1.85, 0.31)
+    _assign_material(fence_panel, fence_m)
+
+    for idx, fx in enumerate((0.22, 0.54, 0.86, 1.18, 1.48), start=1):
+        pname = "Garden_Fence_Post_%d" % idx
+        p = _ensure_mesh(pname, col, lambda n=pname: _cylinder_mesh(n, 0.022, 0.74, 10))
+        p.location = (fx, 1.83, 0.37)
+        _assign_material(p, fence_m)
+
+    # Sunlit layered foliage bushes along the left & center midground
+    bushes = [
+        ("Garden_Bush_1", (-0.85, 1.35, 0.38), 0.42, 11, leaf),
+        ("Garden_Bush_2", (-0.42, 1.65, 0.48), 0.46, 12, leaf),
+        ("Garden_Bush_3", (-1.28, 1.15, 0.32), 0.38, 13, leaf_deep),
+        ("Garden_Bush_4", (-0.65, 1.78, 0.72), 0.44, 14, leaf),
+        ("Garden_Bush_5", (0.58, 1.55, 0.24), 0.28, 15, leaf_deep),
+        ("Garden_Bush_6", (0.85, 1.45, 0.22), 0.26, 16, leaf),
+        ("Garden_Bush_7", (-1.52, 0.55, 0.22), 0.32, 17, leaf_deep),
+    ]
+    for name, loc, rad, seed, mat in bushes:
+        b = _ensure_mesh(name, col, lambda n=name, r=rad, s=seed: _foliage_cluster_mesh(n, r, s))
+        b.location = loc
+        _assign_material(b, mat)
+        _shade_smooth(b)
+
+
+def _build_sunbeams_and_bokeh(col, sunbeam_m, bokeh_m):
+    """Radial golden divine sunbeams behind Balak Thakur's head + floating golden bokeh motes."""
+    # 10 soft radial sunbeam shafts fanning from behind the head (0.0, 0.74, 0.62)
+    beam_angles = (-62, -45, -30, -16, -4, 10, 24, 38, 52, 66)
+    for idx, ang_deg in enumerate(beam_angles, start=1):
+        bname = "Garden_Sunbeam_%d" % idx
+        beam = _ensure_mesh(bname, col, lambda n=bname: _plane_mesh(n, 0.14, 1.45))
+        ang = math.radians(ang_deg)
+        beam.location = (math.sin(ang) * 0.55, 0.82, 0.62 + math.cos(ang) * 0.55)
+        beam.rotation_euler = (math.radians(90.0), ang, 0.0)
+        _assign_material(beam, sunbeam_m)
+        try:
+            beam.visible_shadow = False
+        except Exception:
+            pass
+
+    # 18 soft camera-facing golden bokeh light discs (smooth radial falloff in scene_look.py)
+    bokeh_coords = [
+        (-0.62, 0.55, 0.62, 0.042), (-0.48, 0.48, 0.44, 0.032), (-0.38, 0.60, 0.34, 0.038),
+        (-0.72, 0.42, 0.50, 0.028), (-0.44, 0.52, 0.76, 0.034), (-0.32, 0.68, 0.56, 0.026),
+        (-0.56, 0.38, 0.28, 0.024), (-0.36, 0.42, 0.22, 0.028), (0.36, 0.62, 0.68, 0.032),
+        (0.48, 0.54, 0.42, 0.036), (0.60, 0.65, 0.52, 0.028), (0.32, 0.58, 0.30, 0.024),
+        (0.54, 0.48, 0.78, 0.034), (0.68, 0.52, 0.34, 0.026), (-0.68, 0.64, 0.84, 0.040),
+        (-0.24, 0.72, 0.82, 0.032), (0.24, 0.72, 0.84, 0.028), (-0.52, 0.50, 0.56, 0.022),
+    ]
+    for idx, (bx, by, bz, brad) in enumerate(bokeh_coords, start=1):
+        kname = "Garden_Bokeh_%d" % idx
+        mote = _ensure_mesh(kname, col, lambda n=kname, r=brad * 2.0: _plane_mesh(n, r, r))
+        mote.location = (bx, by, bz)
+        mote.rotation_euler = (math.radians(90.0), 0.0, 0.0)
+        _assign_material(mote, bokeh_m)
+        try:
+            mote.visible_shadow = False
+        except Exception:
+            pass
 
 
 def _ensure_empty(name, location):

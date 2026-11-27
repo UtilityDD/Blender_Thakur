@@ -3,17 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balak Thakur — 3D model</title>
+<title>Balak Thakur — Studio Preview Gallery &amp; Live 3D Animation Viewer</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #c6d3a4; overflow: hidden; }
-  canvas { display: block; width: 100%; height: 100%; }
-  #hud {
-    position: fixed; left: 16px; bottom: 16px;
-    color: #2a2418; font: 14px/1.4 "Segoe UI", sans-serif;
-    background: rgba(255, 248, 230, 0.88);
-    border-radius: 10px; padding: 10px 14px;
+  :root {
+    --bg: #1a1814;
+    --panel: #24201a;
+    --border: #3a3328;
+    --gold: #f5cf7a;
+    --text: #f3ece0;
+    --muted: #b8ad99;
   }
-  #hud b { display: block; font-size: 15px; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--bg); color: var(--text);
+    font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 22px; background: rgba(26,24,20,0.94);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+  }
+  .tab.active { background: var(--gold); color: #1a1814; border-color: var(--gold); }
+  main { max-width: 1440px; margin: 0 auto; padding: 22px; }
+  h2 { margin: 22px 0 12px; font-size: 15px; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .card img { display: block; width: 100%; height: 240px; object-fit: cover; background: #111; }
+  .card .cap { padding: 10px 14px; }
+  .card .cap b { display: block; color: var(--text); font-size: 14px; }
+  .card .cap span { color: var(--muted); font-size: 12px; }
+  #viewerWrap { display: none; position: relative; height: calc(100vh - 58px); background: #c6d3a4; }
+  #viewerWrap.active { display: block; }
+  #galleryWrap.hidden { display: none; }
+  #hud {
+    position: absolute; left: 16px; right: 16px; bottom: 16px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    color: #2a2418; background: rgba(255, 248, 230, 0.94);
+    border-radius: 12px; padding: 10px 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+  }
+  #hud button {
+    background: #2a2418; color: #fff8e6; border: none; border-radius: 6px;
+    padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: 12px;
+  }
+  #hud button.alt { background: #e8d8b0; color: #2a2418; }
+  #scrubber { flex: 1; min-width: 180px; accent-color: #8c5a2b; }
+  #frameLabel { font-weight: 700; min-width: 110px; font-size: 12px; }
 </style>
 <script type="importmap">
 {
@@ -25,74 +73,251 @@
 </script>
 </head>
 <body>
-<div id="hud"><b>Balak Thakur</b>Drag to turn. Scroll to zoom.</div>
+<header>
+  <h1>Param Bismoy Balak Thakur — Live Studio Preview</h1>
+  <div class="tabs">
+    <button class="tab active" id="btnGallery">Visual Gallery</button>
+    <button class="tab" id="btn3D">Live 3D &amp; Animation</button>
+  </div>
+</header>
+
+<main id="galleryWrap">
+  <h2>1. Episode 1 Broadcast Intro &amp; Combined Studio Showcase</h2>
+  <div class="grid">
+    <div class="card">
+      <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/EP01_BALAK_THAKUR_INTRO_1080P.mp4"></video>
+      <div class="cap"><b>Episode 1 Broadcast Intro (1080p + Audio)</b><span>Bengali/English Ghibli title card + morning tanpura &amp; chimes</span></div>
+    </div>
+    <div class="card">
+      <video controls loop autoplay muted playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/THAKUR_25D_GHIBLI_HERO.mp4"></video>
+      <div class="cap"><b>Option 1: 2.5D Multiplane + GPv3 (Clean Master)</b><span>100% pixel-exact calm face, breathing, bamboo parallax &amp; bokeh</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/thakur_hybrid_3d_front.png" alt="Hybrid 3D Front">
+      <div class="cap"><b>Option 2: Hybrid 3D Rig — Front View</b><span>Exact calm smiling face projected onto 68-bone 3D rig</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/thakur_hybrid_3d_three_quarter.png" alt="Hybrid 3D Three-Quarter">
+      <div class="cap"><b>Option 2: Hybrid 3D Rig — 3/4 Turn View</b><span>True 3D camera rotation with calm hand-painted face</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/ghibli_25d_f037_blink.png" alt="2.5D GPv3 Blink">
+      <div class="cap"><b>2.5D GPv3 Calm Blink Frame (Frame 37)</b><span>Hand-drawn closed eyelid arc synced to head sway</span></div>
+    </div>
+  </div>
+
+  <h2>2. Reference Target &amp; Base 3D Renders</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="../Divine Glow in a Village Garden.png" alt="Reference Target">
+      <div class="cap"><b>Reference Target</b><span>Divine Glow in a Village Garden.png</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/thakur_finished_seated.png" alt="Hero Seated Render">
+      <div class="cap"><b>Hero Seated Render (Blender 5.3 EEVEE)</b><span>thakur_finished_seated.png</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/thakur_finished_face.png" alt="Face Close-Up">
+      <div class="cap"><b>Face &amp; Hair Close-Up</b><span>thakur_finished_face.png</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/thakur_finished_three_quarter.png" alt="Three-Quarter View">
+      <div class="cap"><b>Three-Quarter Portrait</b><span>thakur_finished_three_quarter.png</span></div>
+    </div>
+  </div>
+
+  <h2>2. Milestone 2 &amp; 4 — Rig Pose Test &amp; 4-Act Departure Sequence (288 Frames)</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="Previews/thakur_rig_pose_test.png" alt="Rig Pose Test">
+      <div class="cap"><b>68-Bone Child Rig Pose Test</b><span>Head tilt + 02_serene_smile morph + shawl sway</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/act1_f024.png" alt="Act 1">
+      <div class="cap"><b>Act 1 (Frame 024) — Seated Contemplation</b><span>Sukhasana breathing, blinks, serene smile</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/act2_f116.png" alt="Act 2">
+      <div class="cap"><b>Act 2 (Frame 116) — Rising Transition</b><span>Vertical lift &amp; torso anticipation</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/act3_f180.png" alt="Act 3">
+      <div class="cap"><b>Act 3 (Frame 180) — 180° Turnaround</b><span>Stepped pivot toward village courtyard</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/act4_f252.png" alt="Act 4">
+      <div class="cap"><b>Act 4 (Frame 252) — Rear Departure</b><span>Receding into courtyard depth with cloth drag</span></div>
+    </div>
+  </div>
+
+  <h2>3. Reusable Asset Library (01_3D_Models/Asset_Library)</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="Previews/asset_rural_village_set.png" alt="Rural Village Set">
+      <div class="cap"><b>Rural Village Set (73 Modular Objects)</b><span>Huts, fences, handpump, cart, lamps, benches, rocks</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/asset_rural_village_demo.png" alt="Rural Village Demo">
+      <div class="cap"><b>Rural Village Demo Layout (186 Objects)</b><span>Pre-staged village establishing shot</span></div>
+    </div>
+    <div class="card">
+      <img src="Previews/asset_howea_palm.png" alt="Howea Forsteriana Palm">
+      <div class="cap"><b>Howea Forsteriana Tropical Palms</b><span>Howea_f__A001 &amp; Howea_f__A002 (Blender native)</span></div>
+    </div>
+  </div>
+</main>
+
+<div id="viewerWrap">
+  <div id="hud">
+    <select id="modelSelect" style="background:#2a2418;color:#fff8e6;border:none;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px;">
+      <option value="thakur_hybrid_3d.glb" selected>Hybrid 3D (Calm Painted Face)</option>
+      <option value="thakur_animated_departure.glb">4-Act Animated Departure (288 Frames)</option>
+      <option value="thakur_child_finished.glb">Base 3D Hero</option>
+    </select>
+    <button id="btnPlay">Pause</button>
+    <button class="alt" data-f="1">Act 1</button>
+    <button class="alt" data-f="92">Act 2</button>
+    <button class="alt" data-f="180">Act 3</button>
+    <button class="alt" data-f="230">Act 4</button>
+    <input id="scrubber" type="range" min="1" max="288" value="1">
+    <span id="frameLabel">Frame 1 / 288</span>
+  </div>
+</div>
+
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-document.body.appendChild(renderer.domElement);
+const btnGallery = document.getElementById("btnGallery");
+const btn3D = document.getElementById("btn3D");
+const galleryWrap = document.getElementById("galleryWrap");
+const viewerWrap = document.getElementById("viewerWrap");
+const btnPlay = document.getElementById("btnPlay");
+const scrubber = document.getElementById("scrubber");
+const frameLabel = document.getElementById("frameLabel");
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xc6d3a4);
-scene.add(new THREE.AmbientLight(0xfff4e0, 0.85));
-const key = new THREE.DirectionalLight(0xfff1d6, 2.2);
-key.position.set(2.2, 4.5, 3.2);
-scene.add(key);
-const rim = new THREE.DirectionalLight(0xffc56a, 1.6);
-rim.position.set(-1.2, 3.2, -2.4);
-scene.add(rim);
+let initialized = false;
+let renderer, camera, controls, scene, mixer, clipDuration = 12.0;
+let playing = true;
+const clock = new THREE.Clock();
 
-const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.01, 100);
-camera.position.set(0.15, 0.85, 2.4);
+function seekFrame(frame) {
+  if (!mixer) return;
+  const t = ((frame - 1) / 287) * clipDuration;
+  mixer.setTime(t);
+  scrubber.value = Math.round(frame);
+  frameLabel.textContent = "Frame " + Math.round(frame) + " / 288";
+}
 
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.45, 0);
-controls.enableDamping = true;
+function init3D() {
+  if (initialized) return;
+  initialized = true;
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(viewerWrap.clientWidth, viewerWrap.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  viewerWrap.appendChild(renderer.domElement);
 
-const hud = document.getElementById("hud");
-const loader = new GLTFLoader();
-loader.load("thakur_child_finished.glb", (gltf) => {
-  const root = gltf.scene;
-  scene.add(root);
-  const box = new THREE.Box3();
-  root.traverse((obj) => {
-    if (obj.isMesh && obj.name.startsWith("Thakur_")) box.expandByObject(obj);
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf6ebc2);
+  scene.add(new THREE.AmbientLight(0xfff6e5, 2.2));
+  const key = new THREE.DirectionalLight(0xfff5dc, 1.15);
+  key.position.set(1.4, 3.2, 3.6);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd27a, 1.4);
+  rim.position.set(-1.0, 2.8, -2.5);
+  scene.add(rim);
+
+  camera = new THREE.PerspectiveCamera(36, viewerWrap.clientWidth / viewerWrap.clientHeight, 0.01, 100);
+  camera.position.set(0.1, 0.65, 2.1);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0.42, 0);
+  controls.enableDamping = true;
+
+  const modelSelect = document.getElementById("modelSelect");
+  const loader = new GLTFLoader();
+  let currentRoot = null;
+
+  function loadModel(filename) {
+    if (currentRoot) {
+      scene.remove(currentRoot);
+      currentRoot = null;
+    }
+    mixer = null;
+    frameLabel.textContent = "Loading...";
+    loader.load(filename + "?v=" + Date.now(), (gltf) => {
+      currentRoot = gltf.scene;
+      currentRoot.traverse((o) => {
+        if (o.isMesh && o.material && o.name.startsWith("ThakurInk_")) {
+          o.material.side = THREE.FrontSide;
+        }
+      });
+      scene.add(currentRoot);
+      if (gltf.animations && gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(currentRoot);
+        const clip = gltf.animations[0];
+        clipDuration = clip.duration || 12.0;
+        mixer.clipAction(clip).play();
+        frameLabel.textContent = "Frame 1 / 288";
+      } else {
+        frameLabel.textContent = "Interactive 3D";
+      }
+    }, undefined, () => {
+      frameLabel.textContent = "Load error";
+    });
+  }
+
+  modelSelect.onchange = () => loadModel(modelSelect.value);
+  loadModel(modelSelect.value);
+
+  btnPlay.onclick = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? "Pause" : "Play";
+  };
+  scrubber.oninput = () => {
+    playing = false;
+    btnPlay.textContent = "Play";
+    seekFrame(Number(scrubber.value));
+  };
+  document.querySelectorAll("#hud button[data-f]").forEach((b) => {
+    b.onclick = () => seekFrame(Number(b.dataset.f));
   });
-  if (box.isEmpty()) box.setFromObject(root);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-  controls.target.copy(center);
-  const dist = Math.max(size.x, size.y, size.z) * 2.6;
-  camera.position.set(center.x + dist * 0.35, center.y + size.y * 0.12, center.z + dist);
-  hud.innerHTML = "<b>Balak Thakur</b>Drag to turn. Scroll to zoom. Span "
-    + size.x.toFixed(2) + " / " + size.y.toFixed(2) + " / " + size.z.toFixed(2);
-  camera.near = dist / 200;
-  camera.far = dist * 20;
-  camera.updateProjectionMatrix();
-  controls.update();
-  hud.innerHTML = "<b>Balak Thakur</b>Drag to turn. Scroll to zoom.";
-}, undefined, (err) => {
-  hud.innerHTML = "<b>Could not load the model.</b>" + err;
-});
 
-addEventListener("resize", () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+  addEventListener("resize", () => {
+    if (!viewerWrap.classList.contains("active")) return;
+    camera.aspect = viewerWrap.clientWidth / viewerWrap.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(viewerWrap.clientWidth, viewerWrap.clientHeight);
+  });
 
-(function tick() {
-  requestAnimationFrame(tick);
-  controls.update();
-  renderer.render(scene, camera);
-})();
+  (function tick() {
+    requestAnimationFrame(tick);
+    const dt = clock.getDelta();
+    if (viewerWrap.classList.contains("active")) {
+      if (mixer && playing) {
+        mixer.update(dt);
+        const cur = (mixer.time % clipDuration) / clipDuration;
+        const f = Math.min(288, Math.max(1, Math.round(cur * 287) + 1));
+        scrubber.value = f;
+        frameLabel.textContent = "Frame " + f + " / 288";
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+  })();
+}
+
+btnGallery.onclick = () => {
+  btnGallery.classList.add("active"); btn3D.classList.remove("active");
+  galleryWrap.classList.remove("hidden"); viewerWrap.classList.remove("active");
+};
+btn3D.onclick = () => {
+  btn3D.classList.add("active"); btnGallery.classList.remove("active");
+  galleryWrap.classList.add("hidden"); viewerWrap.classList.add("active");
+  init3D();
+};
 </script>
 </body>
 </html>

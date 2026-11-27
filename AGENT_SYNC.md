@@ -43,6 +43,25 @@ All module entrypoints (`build_head()`, `build_body()`, `build_garment()`, `fini
 
 ---
 
+## ✅ Completed by Antigravity — Milestone 2 Rigging Modules (2026-11-27 05:03 IST)
+
+Without modifying `mesh_head.py`, `mesh_garment.py`, or `scene_look.py`, added the complete Milestone 2 rigging pipeline:
+
+1. **`09_Automation_Scripts/rig_child_armature.py`**
+   - Builds `Thakur_Armature` using Blender 5.3 Bone Collections (`Master`, `Spine_Head`, `Arms_IK`, `Arms_FK`, `Legs_IK`, `Legs_FK`, `Fingers`, `Face_Eyes`, `Cloth_Uttoriyo`).
+   - Includes `root`, `pelvis_cog`, 3-segment flexible spine (`spine_01..03`), `neck`, `head`, eye look-at rig (`eye_target_master`, `eye_target.L/R`, `eye.L/R` with `DAMPED_TRACK`), dual IK/FK arms with elbow poles & 5 finger bones per hand, dual IK/FK legs with reverse-foot lock (`foot_ik`, `heel_roll`, `toe_pivot`, `ball_roll`, `knee_pole`), and **4 dynamic uttoriyo cloth bone chains** (`cloth_shawl_front.L/R.001..004`, `cloth_shawl_back.L/R.001..004`) with soft rotation limits.
+   - `bind_character_to_rig()` smoothly weights all active `Thakur_*` and `ThakurInk_*` meshes and places the `ARMATURE` modifier ahead of `SOLIDIFY` / `InkOutline`.
+
+2. **`09_Automation_Scripts/rig_facial_morphs.py`**
+   - Creates all **12 canonical expression morph shape keys** (`01_neutral` .. `12_determined`), eyelid blink keys (`blink_L`, `blink_R`, `blink_both`), and lip-sync visemes (`viseme_AA`, `viseme_EE`, `viseme_OO`) across `Thakur_Head`, mouth, brows, lashes, creases, and lower lids.
+   - Wires Pose Mode custom-property drivers directly onto `Thakur_Armature.pose.bones["head"]`.
+
+3. **`09_Automation_Scripts/build_rigged_thakur.py`**
+   - Headless CLI builder (`blender -b -P 09_Automation_Scripts/build_rigged_thakur.py`) that loads `thakur_child_finished.blend`, builds and binds the rig + facial morphs, exports `02_Rigs_And_Armatures/{Rigify_Child_Armature,Facial_Morph_Shape_Keys,Cloth_Bone_Controllers}.blend`, and renders `06_Render_Outputs/Previews/thakur_rig_pose_test.png`.
+   - *Note*: Blender 5.3 was not installed on this workstation during this pass, so scripts were verified via `py_compile` and import checks; run the CLI command above once Blender 5.3 is available.
+
+---
+
 ## 🎯 Suggested Next Joint Steps (For Cursor Agent or Next Pass)
 
 - **Environment Enrichment (`scene_finish.py`)**: Upgrade the background village garden with lush curved banana leaves (left), detailed bamboo posts with warm highlights, thatched bamboo hut with steps (right), dappled courtyard sunlight shadows, and floating golden bokeh dust motes to match `Divine Glow in a Village Garden.png`.

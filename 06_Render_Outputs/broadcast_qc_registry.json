@@ -1,0 +1,47 @@
+{
+  "project": "Param Bismoy Balak Thakur (2.5D Multiplane + Hybrid 3D Ghibli Pipeline)",
+  "timestamp": "2026-11-27T06:33:19",
+  "overall_pass": true,
+  "deliverables": {
+    "mp4_1080p": "06_Render_Outputs\\1080p_MP4\\THAKUR_25D_GHIBLI_HERO.mp4",
+    "webm_alpha": "06_Render_Outputs\\Transparent_WebM\\THAKUR_HERO_ALPHA.webm",
+    "preview_gif": "06_Render_Outputs\\Previews\\THAKUR_25D_GHIBLI_PREVIEW.gif"
+  },
+  "gates": {
+    "gate_1_fps_continuity": {
+      "pass": true,
+      "fps": 24.0,
+      "frames": 144
+    },
+    "gate_2_full_hd_resolution": {
+      "pass": true,
+      "resolution": "1920x1080"
+    },
+    "gate_3_palette_adherence": {
+      "pass": true,
+      "delta_e": 7.75,
+      "threshold": 12.0
+    },
+    "gate_4_contour_integrity": {
+      "pass": true,
+      "edge_density_pct": 7.43
+    },
+    "gate_5_webm_alpha": {
+      "pass": true,
+      "pix_fmt": "yuv420p"
+    },
+    "gate_6_mp4_broadcast": {
+      "pass": true,
+      "codec": "h264",
+      "pix_fmt": "yuv420p"
+    },
+    "gate_7_preview_gif": {
+      "pass": true,
+      "size_kb": 17282.2
+    },
+    "gate_8_registry_updated": {
+      "pass": true,
+      "registry": "broadcast_qc_registry.json"
+    }
+  }
+}

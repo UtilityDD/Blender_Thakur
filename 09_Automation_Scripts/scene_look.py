@@ -280,16 +280,16 @@ def _polish_materials():
             cheek_blush=False,
             ao_weight=0.58,
         ),
-        # Rich dark espresso hair with golden backlit crown rim
+        # Rich deep espresso-black hair with luminous golden backlit crown rim
         "M_Ghibli_Hair": dict(
-            shadow_rgb=(0.035, 0.018, 0.010),
-            mid_rgb=(0.095, 0.052, 0.028),
-            light_rgb=(0.22, 0.125, 0.068),
-            rim_rgb=(0.98, 0.76, 0.35),
-            rim_strength=0.72,
-            grain_amount=0.035,
+            shadow_rgb=(0.018, 0.010, 0.006),
+            mid_rgb=(0.048, 0.026, 0.014),
+            light_rgb=(0.115, 0.064, 0.034),
+            rim_rgb=(1.0, 0.82, 0.38),
+            rim_strength=0.78,
+            grain_amount=0.030,
             cheek_blush=False,
-            ao_weight=0.40,
+            ao_weight=0.45,
         ),
         "M_Earth": dict(
             shadow_rgb=(0.28, 0.18, 0.08),
@@ -342,13 +342,56 @@ def _polish_materials():
             grain_amount=0.06,
             ao_weight=0.35,
         ),
+        "M_Banana_Leaf": dict(
+            shadow_rgb=(0.14, 0.34, 0.08),
+            mid_rgb=(0.38, 0.62, 0.14),
+            light_rgb=(0.76, 0.88, 0.24),
+            rim_rgb=(1.0, 0.96, 0.45),
+            rim_strength=0.45,
+            grain_amount=0.06,
+            ao_weight=0.32,
+        ),
+        "M_Plinth_Earth": dict(
+            shadow_rgb=(0.30, 0.20, 0.10),
+            mid_rgb=(0.58, 0.42, 0.20),
+            light_rgb=(0.86, 0.68, 0.36),
+            rim_rgb=(1.0, 0.88, 0.52),
+            rim_strength=0.18,
+            grain_amount=0.09,
+            ao_weight=0.50,
+        ),
+        "M_Bamboo_Fence": dict(
+            shadow_rgb=(0.24, 0.17, 0.08),
+            mid_rgb=(0.52, 0.39, 0.18),
+            light_rgb=(0.78, 0.60, 0.28),
+            rim_strength=0.15,
+            grain_amount=0.08,
+            ao_weight=0.48,
+        ),
+        "M_Tree_Bark": dict(
+            shadow_rgb=(0.14, 0.09, 0.05),
+            mid_rgb=(0.30, 0.20, 0.11),
+            light_rgb=(0.50, 0.35, 0.18),
+            rim_strength=0.15,
+            grain_amount=0.08,
+            ao_weight=0.50,
+        ),
+        "M_Mango_Fruit": dict(
+            shadow_rgb=(0.48, 0.28, 0.05),
+            mid_rgb=(0.86, 0.58, 0.10),
+            light_rgb=(1.0, 0.84, 0.26),
+            rim_rgb=(1.0, 0.95, 0.55),
+            rim_strength=0.40,
+            grain_amount=0.04,
+            ao_weight=0.30,
+        ),
         "M_Backdrop": dict(
-            shadow_rgb=(0.20, 0.36, 0.12),
-            mid_rgb=(0.46, 0.60, 0.22),
-            light_rgb=(0.86, 0.84, 0.42),
+            shadow_rgb=(0.22, 0.40, 0.14),
+            mid_rgb=(0.52, 0.66, 0.26),
+            light_rgb=(0.94, 0.90, 0.52),
             rim_strength=0.0,
             grain_amount=0.08,
-            ao_weight=0.20,
+            ao_weight=0.15,
         ),
     }
 
@@ -356,6 +399,56 @@ def _polish_materials():
         mat = bpy.data.materials.get(name)
         if mat is not None:
             _build_ghibli_cel_shader(mat, **kwargs)
+
+    # Translucent glowing divine sunbeams & soft radial-gradient golden bokeh discs
+    for mat_name, alpha, strength, radial in (
+        ("M_Sunbeam", 0.14, 1.9, False),
+        ("M_Bokeh", 0.82, 2.4, True),
+    ):
+        mat = bpy.data.materials.get(mat_name)
+        if mat is None:
+            continue
+        mat.use_nodes = True
+        if hasattr(mat, "surface_render_method"):
+            try:
+                mat.surface_render_method = "BLENDED"
+            except Exception:
+                pass
+        if hasattr(mat, "blend_method"):
+            try:
+                mat.blend_method = "BLEND"
+            except Exception:
+                pass
+        nodes = mat.node_tree.nodes
+        links = mat.node_tree.links
+        nodes.clear()
+        out = nodes.new("ShaderNodeOutputMaterial")
+        transp = nodes.new("ShaderNodeBsdfTransparent")
+        emit = nodes.new("ShaderNodeEmission")
+        emit.inputs["Color"].default_value = (1.0, 0.94, 0.56, 1.0)
+        emit.inputs["Strength"].default_value = strength
+        mix_s = nodes.new("ShaderNodeMixShader")
+        if radial:
+            tc = nodes.new("ShaderNodeTexCoord")
+            mp = nodes.new("ShaderNodeMapping")
+            mp.inputs["Location"].default_value = (-1.0, -1.0, 0.0)
+            mp.inputs["Scale"].default_value = (2.0, 2.0, 1.0)
+            links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+            grad = nodes.new("ShaderNodeTexGradient")
+            grad.gradient_type = "QUADRATIC_SPHERE"
+            links.new(mp.outputs["Vector"], grad.inputs["Vector"])
+            ramp = nodes.new("ShaderNodeValToRGB")
+            ramp.color_ramp.elements[0].position = 0.05
+            ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+            ramp.color_ramp.elements[1].position = 0.85
+            ramp.color_ramp.elements[1].color = (alpha, alpha, alpha, 1.0)
+            links.new(grad.outputs["Fac"], ramp.inputs["Fac"])
+            links.new(ramp.outputs["Color"], mix_s.inputs["Fac"])
+        else:
+            mix_s.inputs["Fac"].default_value = alpha
+        links.new(transp.outputs["BSDF"], mix_s.inputs[1])
+        links.new(emit.outputs["Emission"], mix_s.inputs[2])
+        links.new(mix_s.outputs["Shader"], out.inputs["Surface"])
 
     flat_specs = {
         "M_Brow": (0.08, 0.045, 0.025),

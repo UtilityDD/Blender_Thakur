@@ -27,8 +27,8 @@ except ImportError:
     bmesh = None
 
 
-HEAD_CENTER = (0.0, -0.020, 0.618)
-HEAD_SCALE = (0.092, 0.094, 0.104)
+HEAD_CENTER = (0.0, -0.020, 0.602)
+HEAD_SCALE = (0.088, 0.090, 0.106)
 
 SKIN = (0.94, 0.72, 0.50)
 HAIR = (0.14, 0.08, 0.05)
@@ -120,40 +120,41 @@ def _smoothstep(edge0, edge1, x):
 
 
 def _shape_skull(x, y, z):
-    """Sculpt a unit sphere into a soft, full-cheeked 6-year-old Ghibli child head."""
-    # Gentle, fuller rounded oval jaw (adorable child cheeks, never sharp or boxy!)
-    jaw = _smoothstep(0.05, -0.96, z)
-    x = x * (1.0 - 0.135 * (jaw ** 1.55))
-    y = y * (1.0 - 0.045 * jaw)
+    """Sculpt a unit sphere into the exact Studio Ghibli 6-year-old oval head
+    matching Divine Glow in a Village Garden.png:
+    - Broad, smooth forehead & temples
+    - Sleek lower cheeks tapering gracefully to a soft delicate oval chin (zero bulbous pear jaw!)
+    """
+    # Broad, clean forehead & temples (z > 0.05)
+    upper = _smoothstep(-0.05, 0.55, z)
+    x = x * (1.0 + 0.045 * upper)
 
-    # Soft chubby child cheeks on lower-front sides
+    # Graceful Studio Ghibli oval jaw taper from cheek level down to delicate chin
+    jaw = _smoothstep(0.05, -0.95, z)
+    x = x * (1.0 - 0.285 * (jaw ** 1.35))
+    y = y * (1.0 - 0.10 * jaw)
+
+    # Very subtle soft child cheek contour (never puffy/pear-shaped!)
     front = max(0.0, -y)
-    cheek_band = math.exp(-((z + 0.20) ** 2) / 0.15)
-    cheek_side = math.exp(-((abs(x) - 0.58) ** 2) / 0.20)
-    x = x * (1.0 + 0.115 * cheek_band * front)
-    y -= 0.046 * cheek_band * cheek_side * front
+    cheek_band = math.exp(-((z + 0.18) ** 2) / 0.12)
+    cheek_side = math.exp(-((abs(x) - 0.52) ** 2) / 0.18)
+    x = x * (1.0 + 0.025 * cheek_band * front)
+    y -= 0.022 * cheek_band * cheek_side * front
 
     # Soft gently rounded child chin
     if z < -0.58 and y < 0.0:
-        chin = _smoothstep(-0.58, -0.97, z) * math.exp(-(x * x) / 0.22)
-        y -= 0.028 * chin
-        z += 0.036 * chin
+        chin = _smoothstep(-0.58, -0.98, z) * math.exp(-(x * x) / 0.18)
+        y -= 0.025 * chin
+        z += 0.012 * chin
 
     if y < 0.0:
-        y = y * 0.90 - 0.010
+        y = y * 0.88 - 0.010
 
-    # Gentle eye-socket recess so eyes nestle naturally
-    if y < -0.35:
-        for sx in (-0.37, 0.37):
-            d2 = ((x - sx) / 0.25) ** 2 + ((z + 0.03) / 0.16) ** 2
-            if d2 < 1.0:
-                recess = (1.0 - d2) ** 1.6
-                y += 0.048 * recess
-
-    if z > 0.15:
-        z = z * 1.05
-        if y > 0.0:
-            y = y * 1.04
+    # Broad, rounded upper crown (never conical/pointy!)
+    if z > 0.25:
+        crown = _smoothstep(0.25, 1.0, z)
+        x = x * (1.0 + 0.055 * (1.0 - crown))
+        z = z * (1.0 + 0.02 * (1.0 - crown))
 
     return x, y, z
 
@@ -221,36 +222,37 @@ def _neck_and_collar(name, material):
 
 def _hairline_phi_at(theta):
     """Continuous smooth polar angle phi of the hairline:
-    Open forehead well above eyebrows, crisp side-part V-notch on character-left (+X),
-    and neat taper down to the temples and nape.
+    Natural curved forehead sweep with soft side-part on character-left (+X),
+    and neat taper down to the temples and nape (zero boxy corner step).
     """
     t = math.atan2(math.sin(theta), math.cos(theta))
     at = abs(t)
 
-    front_to_side = _smoothstep(0.42, 1.32, at)
+    front_to_side = _smoothstep(0.48, 1.32, at)
     side_to_back = _smoothstep(1.32, 2.35, at)
-    phi = 0.94 + 0.68 * front_to_side + 0.56 * side_to_back
+    # Open, clean child forehead above eyebrows (0.78 instead of 0.90) + smooth temple curve
+    phi = 0.78 + 0.80 * front_to_side + 0.60 * side_to_back
 
-    # Natural arched hairline sweeping higher toward the side part at t ~ +0.50
-    forehead_arch = -0.06 * math.exp(-((t + 0.18) ** 2) / 0.30)
-    part_notch = -0.155 * math.exp(-((t - 0.52) ** 2) / 0.016)
-    sideburn = 0.17 * math.exp(-((at - 1.32) ** 2) / 0.016)
+    # Gentle natural sweep from side part (+X) across forehead toward -X
+    forehead_sweep = 0.035 * math.exp(-((t + 0.22) ** 2) / 0.36)
+    part_notch = -0.095 * math.exp(-((t - 0.54) ** 2) / 0.028)
+    sideburn = 0.11 * math.exp(-((at - 1.34) ** 2) / 0.035)
 
-    return phi + forehead_arch + part_notch + sideburn
+    return phi + forehead_sweep + part_notch + sideburn
 
 
 def _smooth_hair_cap(name, material):
-    """Lush, softly combed short dark-brown hair dome with crisp side-part crease
-    and gentle directional hair-strand texture ridges.
+    """Lush, full, softly combed short dark-espresso hair dome with natural
+    side-part crease and subtle combed strand waves catching the golden backlight.
     """
     bm = bmesh.new()
     nu = 96
     nv = 32
-    hair_scale = (HEAD_SCALE[0] * 1.135, HEAD_SCALE[1] * 1.120, HEAD_SCALE[2] * 1.145)
+    hair_scale = (HEAD_SCALE[0] * 1.155, HEAD_SCALE[1] * 1.135, HEAD_SCALE[2] * 1.115)
 
     apex_x, apex_y, apex_z = _shape_skull(0.0, 0.0, 1.0)
     apex_co = _to_world(apex_x * 1.01, apex_y * 1.01, apex_z * 1.01, hair_scale)
-    apex = bm.verts.new((apex_co[0], apex_co[1], apex_co[2] + 0.002))
+    apex = bm.verts.new((apex_co[0], apex_co[1], apex_co[2] + 0.003))
 
     rings = []
     for j in range(1, nv):
@@ -269,17 +271,18 @@ def _smooth_hair_cap(name, material):
             x, y, z = _shape_skull(ux, uy, uz)
 
             t_norm = math.atan2(math.sin(theta), math.cos(theta))
-            # Crisp side-part channel on character-left (+X, t ~ +0.52)
-            part_groove = math.exp(-((t_norm - 0.52) ** 2) / 0.010) * _smoothstep(0.12, 0.90, v)
-            # Soft combed-over fullness on the main crown sweeping toward viewer's left (-X)
-            combed_puff = math.exp(-((t_norm + 0.22) ** 2) / 0.58) * math.sin(v * math.pi)
+            # Smooth natural side-part channel on character-left (+X, t ~ +0.54)
+            part_groove = math.exp(-((t_norm - 0.54) ** 2) / 0.014) * _smoothstep(0.14, 0.90, v)
+            # Full combed-over volume on main crown sweeping toward viewer's left (-X)
+            combed_puff = math.exp(-((t_norm + 0.18) ** 2) / 0.65) * math.sin(v * math.pi)
             # Subtle sculpted combed strand waves for soft Ghibli highlights
-            strands = 0.007 * math.sin(v * 22.0 + t_norm * 4.0) * math.sin(v * math.pi)
-            edge_tuck = _smoothstep(0.86, 1.0, v)
+            strands = 0.009 * math.sin(v * 24.0 + t_norm * 5.0) * math.sin(v * math.pi)
+            # Tuck hairline edge deeply into skull so zero gap/hole appears from any side angle
+            edge_tuck = _smoothstep(0.80, 1.0, v)
 
-            r_boost = 1.0 + 0.055 * combed_puff - 0.068 * part_groove + strands - 0.055 * edge_tuck
+            r_boost = 1.0 + 0.068 * combed_puff - 0.055 * part_groove + strands - 0.115 * edge_tuck
             wx, wy, wz = _to_world(x * r_boost, y * r_boost, z * r_boost, hair_scale)
-            ring.append(bm.verts.new((wx, wy, wz + 0.004)))
+            ring.append(bm.verts.new((wx, wy, wz + 0.005)))
         rings.append(ring)
 
     for i in range(nu):
@@ -296,33 +299,34 @@ def _smooth_hair_cap(name, material):
 
 
 def _hair_forehead_swoop(name, material):
-    """Soft combed-over hairline crest sweeping smoothly from the side part (+X)
-    across the upper forehead toward the left temple (-X), staying cleanly above the brows.
+    """Soft, seamlessly feathered combed-over hair strands sweeping gently across
+    the upper forehead from the side part (+X) toward the left temple (-X).
     """
     bm = bmesh.new()
     nu, nv = 28, 8
     grid = []
     for j in range(nv):
-        v = j / (nv - 1)  # 0 = upper merge into crown, 1 = soft tapered lower edge
+        v = j / (nv - 1)
         row = []
         for i in range(nu):
-            u = i / (nu - 1)  # 0 = viewer-left temple (-X), 1 = side part (+X)
-            wx = -0.076 + u * 0.116  # -0.076 .. +0.040
-            arch = math.sin((u ** 0.9) * math.pi) * 0.012
-            # Stay cleanly above eyebrows (z ~ 0.678..0.715)
-            z_top = 0.712 + arch * 0.5
-            z_bot = 0.678 + arch + 0.009 * u
+            u = i / (nu - 1)
+            wx = -0.072 + u * 0.118  # -0.072 .. +0.046
+            # Taper smoothly to zero thickness at both ends (no boxy step!)
+            end_fade = math.sin(u * math.pi) ** 0.7
+            arch = math.sin((u ** 0.85) * math.pi) * 0.011
+            z_top = HEAD_CENTER[2] + 0.092 + arch * 0.4
+            z_bot = HEAD_CENTER[2] + 0.064 + arch + 0.010 * (u ** 1.4)
             wz = z_top * (1.0 - v) + z_bot * v
             base_y = _face_y_at(wx, wz)
-            puff = math.sin(v * math.pi) * 0.011 * math.sin(u * math.pi)
-            wy = base_y - 0.005 - puff
+            puff = math.sin(v * math.pi) * 0.009 * end_fade
+            wy = base_y - 0.002 - puff
             row.append(bm.verts.new((wx, wy, wz)))
         grid.append(row)
     _bridge(bm, grid)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
     obj = _emit_object(name, bm, material)
     mod = obj.modifiers.new("SwoopSolid", "SOLIDIFY")
-    mod.thickness = 0.005
+    mod.thickness = 0.0035
     mod.offset = -1.0
     mod.use_even_offset = False
     return obj
@@ -346,7 +350,12 @@ def _temple_lock(side, sign, material):
         grid.append(row)
     _bridge(bm, grid)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-    return _emit_object("Thakur_Hair_Lock_%s" % side, bm, material)
+    obj = _emit_object("Thakur_Hair_Lock_%s" % side, bm, material)
+    mod = obj.modifiers.new("LockSolid", "SOLIDIFY")
+    mod.thickness = 0.0045
+    mod.offset = -1.0
+    mod.use_even_offset = False
+    return obj
 
 
 def _eye(side, sign, sclera_m, iris_m, iris_dark_m, iris_glow_m, pupil_m, shine_m, lash_m):
@@ -362,19 +371,19 @@ def _eye(side, sign, sclera_m, iris_m, iris_dark_m, iris_glow_m, pupil_m, shine_
 
     objects = []
 
-    # 1. Gentle Almond Sclera (slightly wider horizontally, soft gentle curve)
+    # 1. Serene Almond Sclera (slightly wider & calmer opening, matching ref)
     objects.append(_curved_eye_patch(
         "Thakur_Eye_%s_Sclera" % side,
         cx, face_y - 0.0020, cz,
-        rx=0.0210, rz=0.0132, depth=0.0052, yaw=yaw,
+        rx=0.0218, rz=0.0116, depth=0.0050, yaw=yaw,
         material=sclera_m,
     ))
 
-    # 2. Larger, Rich Warm-Brown Iris (fills the eye opening calmly like the ref!)
+    # 2. Larger, Rich Warm-Brown Iris (fills the almond opening calmly like the ref!)
     objects.append(_curved_eye_patch(
         "Thakur_Eye_%s_Iris" % side,
-        cx - 0.0008 * sign, face_y - 0.0068, cz - 0.0002,
-        rx=0.0128, rz=0.0122, depth=0.0024, yaw=yaw,
+        cx - 0.0008 * sign, face_y - 0.0066, cz - 0.0002,
+        rx=0.0122, rz=0.0112, depth=0.0024, yaw=yaw,
         material=iris_m,
     ))
 
@@ -547,12 +556,13 @@ def _ear(side, sign, skin_mat, detail_mat):
     bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=16, radius=1.0)
     for v in bm.verts:
         x, y, z = v.co
-        lx, ly, lz = x * 0.0145, y * 0.0085, z * 0.0255
+        lx, ly, lz = x * 0.0185, y * 0.0105, z * 0.0315
         if y < 0.0 and abs(z) < 0.6 and x * sign > -0.2:
-            ly += 0.0028 * (1.0 - (z / 0.6) ** 2)
-        wx = 0.089 * sign + lx + 0.0032 * sign * max(0.0, z)
-        wy = -0.012 + ly + 0.004 * z
-        wz = HEAD_CENTER[2] - 0.016 + lz
+            ly += 0.0032 * (1.0 - (z / 0.6) ** 2)
+        # Larger, higher, naturally visible rounded child ears matching the reference
+        wx = 0.084 * sign + lx + 0.0045 * sign * max(0.0, z)
+        wy = -0.014 + ly + 0.004 * z
+        wz = HEAD_CENTER[2] + 0.000 + lz
         v.co = (wx, wy, wz)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     objects.append(_emit_object("Thakur_Ear_%s" % side, bm, skin_mat))

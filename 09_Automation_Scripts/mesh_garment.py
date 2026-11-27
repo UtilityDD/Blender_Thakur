@@ -178,7 +178,7 @@ def _build_inner_torso_wrap(cloth_mat):
     leaving a clean triangular neckline of warm child skin at the collarbone.
     """
     bm = bmesh.new()
-    nu, nv = 36, 28
+    nu, nv = 48, 36
     grid = []
     for j in range(nv):
         v = j / (nv - 1)  # 0 = waist/lap (z=0.14), 1 = upper chest/shoulder (z=0.49)
@@ -194,13 +194,15 @@ def _build_inner_torso_wrap(cloth_mat):
             yc = _lerp(-0.018, -0.015, v)
 
             # Diagonal neckline dip on the front: higher on character-left (+X), lower on right (-X)
-            # Matches the reference's classic diagonal uttoriyo chest fold!
             diag_dip = front * _smoothstep((v - 0.45) / 0.55) * (0.088 * _clamp((0.45 - ca) / 1.25))
             z = _lerp(0.135, 0.478, v) - diag_dip
 
-            # Soft diagonal cotton folds across the front chest
-            diag_phase = (v * 4.2 + ca * 1.6) * math.pi
-            fold = front * math.sin(v * math.pi) * 0.0065 * math.sin(diag_phase)
+            # Layered hand-sculpted Studio Ghibli diagonal cotton pleats across chest & waist
+            diag_u = v * 4.4 + ca * 1.55
+            fold_primary = 0.0105 * math.sin(diag_u * math.pi)
+            fold_secondary = 0.0045 * math.sin(diag_u * math.pi * 2.0 + 0.8)
+            waist_gather = 0.0040 * (1.0 - v) * math.sin(ca * 7.0)
+            fold = front * math.sin(v * math.pi) * (fold_primary + fold_secondary) + front * waist_gather
 
             x = ca * rx
             y = yc + sa * (ry + fold)
@@ -218,67 +220,100 @@ def _build_inner_torso_wrap(cloth_mat):
 
 
 def _build_shawl_panel(side, sign, cloth_mat):
-    """Smooth outer uttoriyo shawl panel draping over one shoulder and upper arm,
-    opening in front to reveal the chest wrap and bare forearms, and flaring into
-    a soft resting cloth tail on the mat.
+    """Natural Studio Ghibli outer uttoriyo shawl panel draping smoothly over a
+    slender child shoulder and upper arm, opening cleanly at the elbow cuff so the
+    bare forearm emerges organically (never poking through a flat wall).
     """
     bm = bmesh.new()
     nu, nv = 24, 34
     grid = []
 
     for j in range(nv):
-        v = j / (nv - 1)  # 0 = back hem, 0.34 = top of shoulder, 1.0 = front/side lap hem
+        v = j / (nv - 1)  # 0 = back hem, 0.34 = top of shoulder, 1.0 = sleeve cuff / lap drape
         row = []
         for i in range(nu):
             u = i / (nu - 1)  # 0 = inner collar edge, 1 = outer sleeve/arm edge
 
             if v <= 0.35:
-                # Back to softly sloping child shoulder dome
+                # Back to softly sloping natural child shoulder
                 t = _smoothstep(v / 0.35)
-                shoulder_slope = 0.088 * (u ** 1.35) * t
-                z = _lerp(0.16, 0.505, t) - shoulder_slope
-                y = _lerp(0.115, -0.005, t) - 0.018 * u
-                x_in = sign * _lerp(0.015, 0.042, t)
-                x_out = sign * _lerp(0.155, 0.162, t)
+                shoulder_slope = 0.072 * (u ** 1.30) * t
+                z = _lerp(0.16, 0.492, t) - shoulder_slope
+                y = _lerp(0.112, -0.006, t) - 0.015 * u
+                x_in = sign * _lerp(0.016, 0.044, t)
+                x_out = sign * _lerp(0.145, 0.142, t)
             else:
-                # Shoulder dome cascading smoothly over upper arms to lap & mat tails
-                t = (v - 0.35) / 0.65  # 0 = shoulder, 1 = bottom hem
+                # Shoulder draping naturally over upper arm into an open elbow cuff
+                t = (v - 0.35) / 0.65  # 0 = shoulder, 1 = sleeve cuff / lower drape
                 ts = _smoothstep(t)
 
-                # Inner edge frames the V-neckline cleanly and drapes down to the lap
-                x_in = sign * _lerp(0.042, 0.082, _smoothstep(min(1.0, t * 1.35)))
-                # Outer edge slopes softly off the shoulder, swells over elbow, settles smoothly onto mat
-                sleeve_swell = math.sin(t * math.pi) * 0.062
-                mat_flare = _smoothstep((t - 0.58) / 0.42) * 0.135
-                x_out = sign * (0.158 + sleeve_swell + mat_flare)
+                # Inner edge frames the V-neckline and drapes neatly along the torso
+                x_in = sign * _lerp(0.044, 0.088, _smoothstep(min(1.0, t * 1.30)))
+                # Natural child arm silhouette (NOT a wide dome!): gentle flare toward elbow cuff
+                arm_curve = math.sin(t * math.pi) * 0.032 + _smoothstep((t - 0.45) / 0.55) * 0.052
+                x_out = sign * (0.140 + arm_curve)
 
-                # Z drops smoothly from collar (0.502) and rounded outer shoulder (0.417) to lap/mat
-                z_in = _lerp(0.500, 0.155, ts)
-                z_out = _lerp(0.415, 0.022, ts)
+                # Z drops from collar (0.490) to lap (0.150) inside, and ends at clean open elbow cuff (0.248) outside
+                z_in = _lerp(0.490, 0.152, ts)
+                z_out = _lerp(0.422, 0.248, ts)
                 z = _lerp(z_in, z_out, u)
 
-                # Y wraps forward over chest/upper arm then settles softly on the mat
-                y_in = _lerp(-0.026, -0.122, _smoothstep(min(1.0, t * 1.25)))
-                y_out = _lerp(-0.022, -0.060, ts) - 0.036 * math.sin(t * math.pi)
-                y = _lerp(y_in, y_out, u)
+                # Y wraps over upper arm; arches slightly forward at cuff opening so forearm sits cleanly inside
+                cuff_arch = _smoothstep((t - 0.55) / 0.45) * math.sin(u * math.pi) * 0.022
+                y_in = _lerp(-0.024, -0.116, _smoothstep(min(1.0, t * 1.25)))
+                y_out = _lerp(-0.020, -0.055, ts) - 0.028 * math.sin(t * math.pi)
+                y = _lerp(y_in, y_out, u) - cuff_arch
 
             x = _lerp(x_in, x_out, u)
 
-            # Soft Ghibli vertical drapery folds along the hanging shawl
-            hang = _smoothstep((v - 0.38) / 0.25)
-            fold = 0.0075 * hang * math.sin(u * math.pi * 3.0 + sign * 0.4) * math.sin(u * math.pi)
+            # Crisp Ghibli vertical drapery folds along the hanging shawl
+            hang = _smoothstep((v - 0.36) / 0.24)
+            fold = 0.0085 * hang * math.sin(u * math.pi * 3.0 + sign * 0.5) * math.sin(u * math.pi)
             y -= fold
             z += abs(fold) * 0.25
 
             # Ensure inner edge stays cleanly in front of the inner chest wrap
-            if v > 0.38 and u < 0.35:
-                y -= 0.012 * (1.0 - u / 0.35) * math.sin(min(1.0, (v - 0.38) / 0.62) * math.pi)
+            if v > 0.36 and u < 0.35:
+                y -= 0.014 * (1.0 - u / 0.35) * math.sin(min(1.0, (v - 0.36) / 0.64) * math.pi)
 
-            row.append(bm.verts.new((x, y, max(0.016, z))))
+            row.append(bm.verts.new((x, y, max(0.018, z))))
         grid.append(row)
 
     _bridge_grid(bm, grid, wrap_u=False)
     return _emit_object("Thakur_Uttoriyo_Shawl_%s" % side, bm, cloth_mat, solidify=0.007)
+
+
+def _build_shawl_collar_and_tails(cloth_mat):
+    """Graceful curved cloth tails resting softly on the woven cane mat outside
+    both knees (matching reference without protruding collar tubes or pointy skis).
+    """
+    objects = []
+
+    # Soft organic draped cloth pools resting on the mat outside each knee
+    for side, sign in (("L", 1.0), ("R", -1.0)):
+        bm = bmesh.new()
+        nu, nv = 16, 14
+        grid = []
+        for j in range(nv):
+            v = j / (nv - 1)  # 0 = tucked against knee, 1 = soft rounded outer hem on mat
+            vs = _smoothstep(v)
+            row = []
+            for i in range(nu):
+                u = i / (nu - 1) - 0.5  # -0.5 front .. +0.5 back
+                # Soft rounded drape profile (curved tip, never a sharp ski!)
+                round_tip = math.sqrt(max(0.05, 1.0 - (2.0 * u) ** 2 * 0.65))
+                x = sign * _lerp(0.195, 0.305 + 0.035 * round_tip, vs)
+                y_span = _lerp(0.15, 0.085, vs)
+                y = _lerp(-0.058, -0.072, vs) + u * y_span
+                z_base = _lerp(0.095, 0.019, vs ** 0.72)
+                fold = 0.006 * math.sin(v * math.pi) * math.cos(u * math.pi * 2.5)
+                z = max(0.018, z_base + fold * (1.0 - 0.6 * vs))
+                row.append(bm.verts.new((x, y, z)))
+            grid.append(row)
+        _bridge_grid(bm, grid, wrap_u=False)
+        objects.append(_emit_object("Thakur_Uttoriyo_Tail_%s" % side, bm, cloth_mat, solidify=0.005))
+
+    return objects
 
 
 def _build_back_shawl_bridge(cloth_mat):
@@ -351,102 +386,129 @@ def _build_dhoti_sukhasana(cloth_mat):
 
 
 def _build_forearms_and_hands(skin_mat):
-    """Bare child forearms emerging from the shawl sleeves into two softly resting hands
-    in the lap, matching Divine Glow in a Village Garden.png.
+    """Detailed bare child forearms, wrists, sculpted palms (with thumb pad),
+    and 4-segment articulated curved fingers resting softly in the lap.
     """
     objects = []
 
     for side, sign in (("L", 1.0), ("R", -1.0)):
-        # Forearm emerging seamlessly from inside the shawl sleeve into the palm
+        # Smooth anatomical forearm with subtle elbow curve & gentle wrist taper
         pts = [
-            (sign * 0.156, -0.042, 0.258),
-            (sign * 0.136, -0.095, 0.210),
-            (sign * 0.092, -0.148, 0.168),
+            (sign * 0.158, -0.038, 0.264),
+            (sign * 0.142, -0.082, 0.222),
+            (sign * 0.112, -0.128, 0.184),
+            (sign * 0.075, -0.164, 0.154),
             (sign * 0.042, -0.186, 0.138),
         ]
-        rads = [0.031, 0.026, 0.022, 0.0175]
-        objects.append(_loft_tube("Thakur_Forearm_%s" % side, pts, rads, skin_mat, sides=16))
+        rads = [0.032, 0.0285, 0.0245, 0.0205, 0.0170]
+        objects.append(_loft_tube("Thakur_Forearm_%s" % side, pts, rads, skin_mat, sides=20))
 
-        # Soft child palm resting on lap (overlapping wrist cleanly — zero gap!)
-        hand_c = (sign * 0.038, -0.190, 0.136)
+        # Sculpted child palm + soft thumb-base pad (thenar eminence)
+        hand_c = (sign * 0.038, -0.192, 0.136)
         objects.append(_ellipsoid(
             "Thakur_LapHand_%s" % side,
             hand_c,
-            (0.022, 0.025, 0.011),
+            (0.0235, 0.0265, 0.0115),
             skin_mat,
-            rot_z=sign * math.radians(28.0),
+            rot_z=sign * math.radians(26.0),
         ))
 
-        # 4 soft curled fingers + thumb resting gently forward-downward
+        # 4 articulated child fingers (knuckle -> proximal -> middle -> rounded fingertip pad)
         finger_offsets = (
-            ("Index", -0.013, 0.024, 0.0052),
-            ("Middle", -0.004, 0.027, 0.0053),
-            ("Ring", 0.005, 0.025, 0.0050),
-            ("Pinky", 0.013, 0.020, 0.0044),
+            ("Index", -0.014, 0.027, 0.0053),
+            ("Middle", -0.0045, 0.030, 0.0054),
+            ("Ring", 0.005, 0.0275, 0.0050),
+            ("Pinky", 0.0135, 0.022, 0.0044),
         )
         for fname, lat, flen, frad in finger_offsets:
-            fx = hand_c[0] + sign * lat - sign * 0.006
-            fy = hand_c[1] - 0.016
-            fz = hand_c[2] - 0.003
+            fx = hand_c[0] + sign * lat - sign * 0.005
+            fy = hand_c[1] - 0.017
+            fz = hand_c[2] - 0.002
             fpts = [
                 (fx, fy, fz),
-                (fx - sign * 0.006, fy - flen * 0.55, fz - 0.006),
-                (fx - sign * 0.010, fy - flen * 0.95, fz - 0.016),
+                (fx - sign * 0.004, fy - flen * 0.36, fz - 0.003),
+                (fx - sign * 0.008, fy - flen * 0.72, fz - 0.009),
+                (fx - sign * 0.011, fy - flen * 1.00, fz - 0.017),
             ]
-            frads = [frad, frad * 0.88, frad * 0.72]
+            frads = [frad * 1.04, frad * 0.94, frad * 0.84, frad * 0.68]
             objects.append(_loft_tube(
                 "Thakur_LapFinger_%s_%s" % (side, fname),
-                fpts, frads, skin_mat, sides=10,
+                fpts, frads, skin_mat, sides=12,
             ))
 
-        # Soft thumb tucked slightly inward
+        # Articulated 3-point thumb tucked naturally beside the index finger
         tpts = [
-            (hand_c[0] - sign * 0.016, hand_c[1] - 0.004, hand_c[2] - 0.001),
-            (hand_c[0] - sign * 0.024, hand_c[1] - 0.018, hand_c[2] - 0.008),
+            (hand_c[0] - sign * 0.015, hand_c[1] - 0.003, hand_c[2] - 0.001),
+            (hand_c[0] - sign * 0.021, hand_c[1] - 0.013, fz - 0.004),
+            (hand_c[0] - sign * 0.025, hand_c[1] - 0.022, fz - 0.010),
         ]
         objects.append(_loft_tube(
             "Thakur_LapFinger_%s_Thumb" % side,
-            tpts, [0.0060, 0.0048], skin_mat, sides=10,
+            tpts, [0.0066, 0.0058, 0.0046], skin_mat, sides=12,
         ))
 
     return objects
 
 
 def _build_front_bare_foot(skin_mat):
-    """Bare child foot resting naturally in front on the cane mat (viewer's right / +X side),
-    with 5 clearly articulated child toes matching the reference.
+    """Anatomically sculpted bare child foot (tapered ankle, medial arch, broader
+    forefoot cushion, and 5 naturally fanned child toes with rounded pads).
     """
     objects = []
 
-    # Ankle/arch/forefoot emerging seamlessly from inside the dhoti fold toward +X (viewer's right)
-    foot_pts = [
-        (-0.045, -0.145, 0.044),
-        (0.015, -0.180, 0.042),
-        (0.070, -0.198, 0.039),
-        (0.112, -0.202, 0.035),
-    ]
-    foot_rads = [0.024, 0.026, 0.027, 0.024]
-    objects.append(_loft_tube("Thakur_FrontFoot_Main", foot_pts, foot_rads, skin_mat, sides=18))
+    # Sculpted ankle -> midfoot arch -> broader forefoot ball
+    bm = bmesh.new()
+    stations = (
+        (-0.052, -0.142, 0.044, 0.022, 0.021),
+        (-0.005, -0.168, 0.043, 0.025, 0.022),
+        (0.048, -0.190, 0.040, 0.029, 0.020),
+        (0.095, -0.200, 0.036, 0.032, 0.017),
+        (0.118, -0.202, 0.033, 0.028, 0.014),
+    )
+    sides = 24
+    rings = []
+    for sx, sy, sz, ry, rz in stations:
+        ring = []
+        for i in range(sides):
+            ang = 2.0 * math.pi * i / sides
+            ly = math.cos(ang) * ry
+            lz = math.sin(ang) * rz
+            # Gently flatten sole against the cane mat
+            if lz < -0.010:
+                lz = -0.010 + (lz + 0.010) * 0.45
+            ring.append(bm.verts.new((sx, sy + ly, max(0.017, sz + lz))))
+        rings.append(ring)
+    for j in range(len(rings) - 1):
+        for i in range(sides):
+            i2 = (i + 1) % sides
+            bm.faces.new((rings[j][i], rings[j][i2], rings[j + 1][i2], rings[j + 1][i]))
+    c0 = bm.verts.new((stations[0][0], stations[0][1], stations[0][2]))
+    c1 = bm.verts.new((stations[-1][0] + 0.006, stations[-1][1], stations[-1][2]))
+    for i in range(sides):
+        i2 = (i + 1) % sides
+        bm.faces.new((c0, rings[0][i2], rings[0][i]))
+        bm.faces.new((c1, rings[-1][i], rings[-1][i2]))
+    objects.append(_emit_object("Thakur_FrontFoot_Main", bm, skin_mat))
 
-    # 5 articulated toes curving gently forward-right on the mat
-    # Big toe on top/inner side, pinky toe on outer/lower side (matching ref!)
+    # 5 organically shaped child toes (wider big toe + gentle rounded toe pads)
     toe_specs = (
-        (1, 0.022, 0.0082, 0.014, 0.008),   # Big toe
-        (2, 0.020, 0.0062, 0.005, 0.004),
-        (3, 0.018, 0.0056, -0.004, 0.000),
-        (4, 0.015, 0.0050, -0.012, -0.003),
-        (5, 0.012, 0.0044, -0.019, -0.006), # Little toe
+        (1, 0.025, 0.0092, 0.016, 0.012),   # Big toe
+        (2, 0.023, 0.0066, 0.006, 0.004),
+        (3, 0.020, 0.0058, -0.004, -0.004),
+        (4, 0.017, 0.0052, -0.012, -0.011),
+        (5, 0.013, 0.0046, -0.019, -0.017), # Little toe
     )
     for idx, tlen, trad, dz, dy_off in toe_specs:
-        base = (0.116, -0.202 + dy_off, 0.035 + dz * 0.55)
-        mid = (base[0] + tlen * 0.58, base[1] - 0.006, base[2] - 0.002)
-        tip = (base[0] + tlen, base[1] - 0.011, max(0.020, base[2] - 0.006))
+        base = (0.116, -0.200 + dy_off, 0.034 + dz * 0.42)
+        knuckle = (base[0] + tlen * 0.45, base[1] - 0.004, base[2] - 0.001)
+        pad = (base[0] + tlen * 0.85, base[1] - 0.008, max(0.019, base[2] - 0.004))
+        tip = (base[0] + tlen, base[1] - 0.010, max(0.019, base[2] - 0.006))
         objects.append(_loft_tube(
             "Thakur_FrontToe_%d" % idx,
-            [base, mid, tip],
-            [trad, trad * 0.90, trad * 0.78],
+            [base, knuckle, pad, tip],
+            [trad, trad * 0.94, trad * 0.98, trad * 0.72],
             skin_mat,
-            sides=10,
+            sides=12,
         ))
 
     return objects
@@ -468,6 +530,7 @@ def build_garment():
     objects.append(_build_inner_torso_wrap(cloth))
     objects.append(_build_shawl_panel("L", 1.0, cloth))
     objects.append(_build_shawl_panel("R", -1.0, cloth))
+    objects.extend(_build_shawl_collar_and_tails(cloth))
     objects.append(_build_back_shawl_bridge(cloth))
     objects.extend(_build_dhoti_sukhasana(cloth))
     objects.extend(_build_forearms_and_hands(skin))

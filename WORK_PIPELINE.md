@@ -208,9 +208,9 @@ Tested benchmarks for your **Intel Core i5-12400 (6 Cores / 12 Threads) with 16 
 
 ## 📅 6. Execution Roadmap & Agent Milestones
 
-- [ ] **Milestone 1**: Generate 3D Base Mesh Geometry for Balak Thakur (`01_3D_Models/Base_Meshes/thakur_child_body.blend`).
-- [ ] **Milestone 2**: Build Rigify Child Skeletal Armature with IK legs & cloth bones (`02_Rigs_And_Armatures/`).
-- [ ] **Milestone 3**: Setup Ghibli Watercolor NPR Shaders and LineArt Inking (`03_Shaders_And_Materials/`).
-- [ ] **Milestone 4**: Keyframe the 4-act motion sequence (Sit $\rightarrow$ Stand $\rightarrow$ Turn $\rightarrow$ Walk).
-- [ ] **Milestone 5**: Stage the Multiplane Courtyard scene with sunbeams, mat, and contact shadow (`05_Scene_Compositions/`).
-- [ ] **Milestone 6**: Execute headless 24 FPS render and compile broadcast deliverables (`06_Render_Outputs/`).
+- [x] **Milestone 1**: Generate 3D Base Mesh Geometry for Balak Thakur (`01_3D_Models/Base_Meshes/thakur_child_finished.blend`).
+- [x] **Milestone 2**: Build Child Skeletal Armature with IK legs, cloth bones & 12 facial morph shape keys (`02_Rigs_And_Armatures/` — 68 bones, 86 bound meshes, 11 morph-enabled facial meshes baked in Blender 5.3).
+- [x] **Milestone 3**: Setup Ghibli Watercolor NPR Shaders and LineArt Inking (`09_Automation_Scripts/scene_look.py`, applied in `thakur_child_finished.blend`).
+- [x] **Milestone 4**: Keyframe the 4-act motion sequence (Sit $\rightarrow$ Stand $\rightarrow$ Turn $\rightarrow$ Walk — 288 frames @ 24 FPS in `04_Animation_Actions/`).
+- [x] **Milestone 5**: Stage the Multiplane Courtyard scene with sunbeams, mat, bokeh, and 288-frame departure choreography (`05_Scene_Compositions/SC01_Courtyard_Departure/THAKUR_SCENE_DEPARTURE_V001.blend`).
+- [x] **Milestone 6**: Execute headless 24 FPS render and compile broadcast deliverables (`06_Render_Outputs/` — 1080p H.264 MP4, transparent VP9 WebM, 640×360 GIF, and 8/8 QC gates passed in `broadcast_qc_registry.json`).

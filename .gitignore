@@ -12,3 +12,14 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Large raw downloaded archives & heavy third-party assets (keep ASSET_CATALOG.md tracked)
+01_3D_Models/Asset_Library/_Archives/
+01_3D_Models/Asset_Library/Environments/
+01_3D_Models/Asset_Library/Foliage/
+
+# Large rendered video / audio binaries (reproducible via automation scripts)
+06_Render_Outputs/1080p_MP4/
+06_Render_Outputs/Transparent_WebM/
+06_Render_Outputs/Previews/*.gif
+05_Scene_Compositions/Episode_Intros/*.wav
