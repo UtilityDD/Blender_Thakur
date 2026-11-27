@@ -27,8 +27,8 @@ except ImportError:
     bmesh = None
 
 
-HEAD_CENTER = (0.0, -0.020, 0.602)
-HEAD_SCALE = (0.088, 0.090, 0.106)
+HEAD_CENTER = (0.0, -0.020, 0.598)
+HEAD_SCALE = (0.086, 0.089, 0.109)
 
 SKIN = (0.94, 0.72, 0.50)
 HAIR = (0.14, 0.08, 0.05)
@@ -129,10 +129,10 @@ def _shape_skull(x, y, z):
     upper = _smoothstep(-0.05, 0.55, z)
     x = x * (1.0 + 0.045 * upper)
 
-    # Graceful Studio Ghibli oval jaw taper from cheek level down to delicate chin
-    jaw = _smoothstep(0.05, -0.95, z)
-    x = x * (1.0 - 0.285 * (jaw ** 1.35))
-    y = y * (1.0 - 0.10 * jaw)
+    # Graceful Studio Ghibli 6-year-old oval jaw taper (soft rounded cheeks & chin, not pointy V!)
+    jaw = _smoothstep(0.02, -0.95, z)
+    x = x * (1.0 - 0.205 * (jaw ** 1.45))
+    y = y * (1.0 - 0.09 * jaw)
 
     # Very subtle soft child cheek contour (never puffy/pear-shaped!)
     front = max(0.0, -y)
@@ -188,15 +188,15 @@ def _head_shell(name, scale, material):
 
 
 def _neck_and_collar(name, material):
-    """Short, natural 6-year-old child neck tucked cleanly inside the chest wrap."""
+    """Natural 6-year-old child neck & collarbone V-base matching IMAGE B."""
     bm = bmesh.new()
     stations = (
-        (0.395, -0.014, 0.078, 0.046),
-        (0.435, -0.016, 0.064, 0.044),
-        (0.468, -0.017, 0.046, 0.038),
-        (0.495, -0.017, 0.036, 0.035),
-        (0.525, -0.017, 0.035, 0.035),
-        (0.555, -0.018, 0.038, 0.037),
+        (0.395, -0.014, 0.082, 0.048),
+        (0.432, -0.016, 0.066, 0.044),
+        (0.462, -0.017, 0.044, 0.036),
+        (0.490, -0.017, 0.034, 0.034),
+        (0.518, -0.017, 0.033, 0.034),
+        (0.548, -0.018, 0.036, 0.036),
     )
     sides = 28
     rings = []
@@ -221,38 +221,40 @@ def _neck_and_collar(name, material):
 
 
 def _hairline_phi_at(theta):
-    """Continuous smooth polar angle phi of the hairline:
-    Natural curved forehead sweep with soft side-part on character-left (+X),
-    and neat taper down to the temples and nape (zero boxy corner step).
+    """Continuous smooth polar angle phi of the hairline matching IMAGE B:
+    - Tall open child forehead with soft diagonal sweep from side part (+X, viewer's right)
+    - Crisp side-part notch at +0.58 rad
+    - Neat tapered sideburns hugging the temples just in front of the ears
     """
     t = math.atan2(math.sin(theta), math.cos(theta))
     at = abs(t)
 
-    front_to_side = _smoothstep(0.48, 1.32, at)
-    side_to_back = _smoothstep(1.32, 2.35, at)
-    # Open, clean child forehead above eyebrows (0.78 instead of 0.90) + smooth temple curve
-    phi = 0.78 + 0.80 * front_to_side + 0.60 * side_to_back
+    front_to_side = _smoothstep(0.46, 1.30, at)
+    side_to_back = _smoothstep(1.30, 2.35, at)
+    phi = 0.72 + 0.82 * front_to_side + 0.62 * side_to_back
 
-    # Gentle natural sweep from side part (+X) across forehead toward -X
-    forehead_sweep = 0.035 * math.exp(-((t + 0.22) ** 2) / 0.36)
-    part_notch = -0.095 * math.exp(-((t - 0.54) ** 2) / 0.028)
-    sideburn = 0.11 * math.exp(-((at - 1.34) ** 2) / 0.035)
+    # Gentle swept forehead curve from side-part (+X) angling softly toward -X
+    forehead_sweep = 0.065 * math.exp(-((t + 0.30) ** 2) / 0.34)
+    part_notch = -0.145 * math.exp(-((t - 0.58) ** 2) / 0.022)
+    sideburn = 0.14 * math.exp(-((at - 1.32) ** 2) / 0.028)
 
     return phi + forehead_sweep + part_notch + sideburn
 
 
 def _smooth_hair_cap(name, material):
-    """Lush, full, softly combed short dark-espresso hair dome with natural
-    side-part crease and subtle combed strand waves catching the golden backlight.
+    """Smooth, full, softly layered short dark-brown hair dome matching IMAGE B:
+    - Broad, smoothly rounded upper crown (never pointy or bumpy!)
+    - Crisp side-part channel (+X) & gentle combed sweep toward viewer's left (-X)
+    - Subtle sculpted strand texture without jagged outer silhouette
     """
     bm = bmesh.new()
     nu = 96
-    nv = 32
-    hair_scale = (HEAD_SCALE[0] * 1.155, HEAD_SCALE[1] * 1.135, HEAD_SCALE[2] * 1.115)
+    nv = 34
+    hair_scale = (HEAD_SCALE[0] * 1.132, HEAD_SCALE[1] * 1.115, HEAD_SCALE[2] * 1.115)
 
     apex_x, apex_y, apex_z = _shape_skull(0.0, 0.0, 1.0)
     apex_co = _to_world(apex_x * 1.01, apex_y * 1.01, apex_z * 1.01, hair_scale)
-    apex = bm.verts.new((apex_co[0], apex_co[1], apex_co[2] + 0.003))
+    apex = bm.verts.new((apex_co[0], apex_co[1], apex_co[2] + 0.002))
 
     rings = []
     for j in range(1, nv):
@@ -271,18 +273,14 @@ def _smooth_hair_cap(name, material):
             x, y, z = _shape_skull(ux, uy, uz)
 
             t_norm = math.atan2(math.sin(theta), math.cos(theta))
-            # Smooth natural side-part channel on character-left (+X, t ~ +0.54)
-            part_groove = math.exp(-((t_norm - 0.54) ** 2) / 0.014) * _smoothstep(0.14, 0.90, v)
-            # Full combed-over volume on main crown sweeping toward viewer's left (-X)
-            combed_puff = math.exp(-((t_norm + 0.18) ** 2) / 0.65) * math.sin(v * math.pi)
-            # Subtle sculpted combed strand waves for soft Ghibli highlights
-            strands = 0.009 * math.sin(v * 24.0 + t_norm * 5.0) * math.sin(v * math.pi)
-            # Tuck hairline edge deeply into skull so zero gap/hole appears from any side angle
-            edge_tuck = _smoothstep(0.80, 1.0, v)
+            part_groove = math.exp(-((t_norm - 0.56) ** 2) / 0.012) * _smoothstep(0.14, 0.90, v)
+            combed_puff = math.exp(-((t_norm + 0.20) ** 2) / 0.72) * math.sin(v * math.pi)
+            strands = 0.004 * math.sin(v * 22.0 + t_norm * 5.0) * math.sin(v * math.pi)
+            edge_tuck = _smoothstep(0.84, 1.0, v)
 
-            r_boost = 1.0 + 0.068 * combed_puff - 0.055 * part_groove + strands - 0.115 * edge_tuck
+            r_boost = 1.0 + 0.045 * combed_puff - 0.055 * part_groove + strands - 0.085 * edge_tuck
             wx, wy, wz = _to_world(x * r_boost, y * r_boost, z * r_boost, hair_scale)
-            ring.append(bm.verts.new((wx, wy, wz + 0.005)))
+            ring.append(bm.verts.new((wx, wy, wz + 0.004)))
         rings.append(ring)
 
     for i in range(nu):

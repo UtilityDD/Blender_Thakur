@@ -85,6 +85,10 @@
   <h2>1. Episode 1 Broadcast Reel, Intro &amp; Scene 2 Showcase</h2>
   <div class="grid">
     <div class="card">
+      <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/THAKUR_3D_DEPARTURE_PREVIEW.mp4"></video>
+      <div class="cap"><b>3D Blender Departure Preview (THAKUR_SCENE_DEPARTURE_V001.blend)</b><span>Full 288-frame (12s) 3D rig: Sit → Stand Up → 180° Turn → Barefoot Walk</span></div>
+    </div>
+    <div class="card">
       <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/EP01_BALAK_THAKUR_FULL_PREVIEW_1080P.mp4"></video>
       <div class="cap"><b>Episode 1 Full Preview Reel (SC01 + SC02, 11.2s + Audio)</b><span>Official Bengali logo intro → golden dissolve → Village Path Abhaya Mudra</span></div>
     </div>
@@ -210,16 +214,32 @@ const scrubber = document.getElementById("scrubber");
 const frameLabel = document.getElementById("frameLabel");
 
 let initialized = false;
-let renderer, camera, controls, scene, mixer, clipDuration = 12.0;
+let renderer, camera, controls, scene, mixer, actions = [], clipDuration = 12.0;
 let playing = true;
+let pendingFrame = null;
 const clock = new THREE.Clock();
 
 function seekFrame(frame) {
-  if (!mixer) return;
-  const t = ((frame - 1) / 287) * clipDuration;
+  if (!mixer || actions.length === 0) {
+    // Automatically switch to the animated 4-Act departure model and seek once loaded!
+    const modelSelect = document.getElementById("modelSelect");
+    if (modelSelect && modelSelect.value !== "thakur_animated_departure.glb") {
+      pendingFrame = frame;
+      modelSelect.value = "thakur_animated_departure.glb";
+      modelSelect.dispatchEvent(new Event("change"));
+    }
+    return;
+  }
+  const clamped = Math.min(288, Math.max(1, Number(frame)));
+  const t = ((clamped - 1) / 287) * clipDuration;
+  actions.forEach((a) => {
+    a.paused = false;
+    a.time = t;
+  });
   mixer.setTime(t);
-  scrubber.value = Math.round(frame);
-  frameLabel.textContent = "Frame " + Math.round(frame) + " / 288";
+  mixer.update(0);
+  scrubber.value = Math.round(clamped);
+  frameLabel.textContent = "Frame " + Math.round(clamped) + " / 288";
 }
 
 function init3D() {
@@ -258,6 +278,7 @@ function init3D() {
       currentRoot = null;
     }
     mixer = null;
+    actions = [];
     frameLabel.textContent = "Loading...";
     loader.load(filename + "?v=" + Date.now(), (gltf) => {
       currentRoot = gltf.scene;
@@ -269,12 +290,22 @@ function init3D() {
       scene.add(currentRoot);
       if (gltf.animations && gltf.animations.length > 0) {
         mixer = new THREE.AnimationMixer(currentRoot);
-        const clip = gltf.animations[0];
-        clipDuration = clip.duration || 12.0;
-        mixer.clipAction(clip).play();
-        frameLabel.textContent = "Frame 1 / 288";
+        actions = gltf.animations.map((clip) => {
+          const act = mixer.clipAction(clip);
+          act.play();
+          return act;
+        });
+        clipDuration = Math.max(...gltf.animations.map((c) => c.duration || 0), 12.0);
+        if (pendingFrame !== null) {
+          const targetF = pendingFrame;
+          pendingFrame = null;
+          seekFrame(targetF);
+        } else {
+          frameLabel.textContent = "Frame 1 / 288";
+        }
       } else {
-        frameLabel.textContent = "Interactive 3D";
+        actions = [];
+        frameLabel.textContent = "Interactive 3D (Click Act 1–4 for 4-Act Animation)";
       }
     }, undefined, () => {
       frameLabel.textContent = "Load error";
@@ -308,9 +339,9 @@ function init3D() {
     requestAnimationFrame(tick);
     const dt = clock.getDelta();
     if (viewerWrap.classList.contains("active")) {
-      if (mixer && playing) {
+      if (mixer && actions.length > 0 && playing) {
         mixer.update(dt);
-        const cur = (mixer.time % clipDuration) / clipDuration;
+        const cur = (actions[0].time % clipDuration) / clipDuration;
         const f = Math.min(288, Math.max(1, Math.round(cur * 287) + 1));
         scrubber.value = f;
         frameLabel.textContent = "Frame " + f + " / 288";
