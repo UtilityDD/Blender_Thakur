@@ -1,0 +1,6334 @@
+{
+  "filepath": "E:\\Codes\\Blender_Thakur\\01_3D_Models\\Base_Meshes\\thakur_child_finished.blend",
+  "scene": "Scene",
+  "engine": "BLENDER_EEVEE",
+  "fps": 24,
+  "frame": [
+    1,
+    250
+  ],
+  "collections": [
+    "VillageGarden"
+  ],
+  "materials": [
+    "M_Backdrop",
+    "M_Bamboo",
+    "M_Bamboo_Fence",
+    "M_Bamboo_Node",
+    "M_Banana_Leaf",
+    "M_Bokeh",
+    "M_Brow",
+    "M_Divine_Halo",
+    "M_Door",
+    "M_Ear_Detail",
+    "M_Earth",
+    "M_Eye_Highlight",
+    "M_Eye_Iris",
+    "M_Eye_Iris_Dark",
+    "M_Eye_Iris_Glow",
+    "M_Eye_Pupil",
+    "M_Eye_Sclera",
+    "M_Ghibli_Cloth_White",
+    "M_Ghibli_Hair",
+    "M_Ghibli_Skin",
+    "M_Ink",
+    "M_Lash",
+    "M_Leaf",
+    "M_Leaf_Deep",
+    "M_Lip_Soft",
+    "M_Mango_Fruit",
+    "M_Mat",
+    "M_Mouth",
+    "M_Nose_Shadow",
+    "M_Plinth_Earth",
+    "M_Sunbeam",
+    "M_Thatch",
+    "M_Tree_Bark"
+  ],
+  "cameras": [
+    "Cam_Face",
+    "Cam_Hero",
+    "Cam_ThreeQuarter"
+  ],
+  "lights": [
+    "Light_Chest",
+    "Light_Fill",
+    "Light_Halo",
+    "Light_Key"
+  ],
+  "armatures": [],
+  "object_count": 222,
+  "objects": [
+    {
+      "name": "Cam_Face",
+      "type": "CAMERA",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        -1.1,
+        0.57
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Cam_Hero",
+      "type": "CAMERA",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        -1.88,
+        0.46
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Cam_ThreeQuarter",
+      "type": "CAMERA",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.95,
+        -1.6,
+        0.56
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Focus_Face",
+      "type": "EMPTY",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        -0.04,
+        0.59
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Focus_Hero",
+      "type": "EMPTY",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.36
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Garden_Backdrop",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.0,
+        3.2,
+        2.0
+      ],
+      "dimensions": [
+        9.5,
+        4.5,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Backdrop"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bamboo_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.82,
+        -0.2,
+        1.2
+      ],
+      "dimensions": [
+        0.096,
+        0.0945,
+        2.4
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 54
+    },
+    {
+      "name": "Garden_Bamboo_L_Node_0",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.82,
+        -0.2,
+        0.26
+      ],
+      "dimensions": [
+        0.1248,
+        0.1248,
+        0.0095
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_L_Node_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.82,
+        -0.2,
+        0.68
+      ],
+      "dimensions": [
+        0.1248,
+        0.1248,
+        0.0095
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_L_Node_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.82,
+        -0.2,
+        1.12
+      ],
+      "dimensions": [
+        0.1248,
+        0.1248,
+        0.0095
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_L_Node_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.82,
+        -0.2,
+        1.56
+      ],
+      "dimensions": [
+        0.1248,
+        0.1248,
+        0.0095
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_L_Node_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.82,
+        -0.2,
+        2.0
+      ],
+      "dimensions": [
+        0.1248,
+        0.1248,
+        0.0095
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        -0.18,
+        1.2
+      ],
+      "dimensions": [
+        0.1,
+        0.0985,
+        2.4
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 54
+    },
+    {
+      "name": "Garden_Bamboo_R_Node_0",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        -0.18,
+        0.26
+      ],
+      "dimensions": [
+        0.13,
+        0.13,
+        0.0099
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_R_Node_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        -0.18,
+        0.68
+      ],
+      "dimensions": [
+        0.13,
+        0.13,
+        0.0099
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_R_Node_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        -0.18,
+        1.12
+      ],
+      "dimensions": [
+        0.13,
+        0.13,
+        0.0099
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_R_Node_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        -0.18,
+        1.56
+      ],
+      "dimensions": [
+        0.13,
+        0.13,
+        0.0099
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Bamboo_R_Node_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        -0.18,
+        2.0
+      ],
+      "dimensions": [
+        0.13,
+        0.13,
+        0.0099
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Banana_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.92,
+        0.28,
+        0.62
+      ],
+      "dimensions": [
+        0.26,
+        1.15,
+        0.3212
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Banana_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.9,
+        0.3,
+        0.72
+      ],
+      "dimensions": [
+        0.25,
+        1.12,
+        0.3558
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Banana_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.94,
+        0.34,
+        0.78
+      ],
+      "dimensions": [
+        0.24,
+        1.05,
+        0.3212
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Banana_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.96,
+        0.36,
+        0.54
+      ],
+      "dimensions": [
+        0.24,
+        1.05,
+        0.2692
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.98,
+        0.38,
+        0.68
+      ],
+      "dimensions": [
+        0.23,
+        1.02,
+        0.2866
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_6",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.88,
+        0.42,
+        0.48
+      ],
+      "dimensions": [
+        0.22,
+        0.95,
+        0.2346
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Banana_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_7",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -1.04,
+        0.22,
+        0.4
+      ],
+      "dimensions": [
+        0.22,
+        0.98,
+        0.2519
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 105
+    },
+    {
+      "name": "Garden_Banana_Stem",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.94,
+        0.32,
+        0.45
+      ],
+      "dimensions": [
+        0.15,
+        0.1462,
+        0.95
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 30,
+      "polygons": 42
+    },
+    {
+      "name": "Garden_Bokeh_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.62,
+        0.55,
+        0.62
+      ],
+      "dimensions": [
+        0.084,
+        0.084,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_10",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.48,
+        0.54,
+        0.42
+      ],
+      "dimensions": [
+        0.072,
+        0.072,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_11",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.6,
+        0.65,
+        0.52
+      ],
+      "dimensions": [
+        0.056,
+        0.056,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_12",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.32,
+        0.58,
+        0.3
+      ],
+      "dimensions": [
+        0.048,
+        0.048,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_13",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.54,
+        0.48,
+        0.78
+      ],
+      "dimensions": [
+        0.068,
+        0.068,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_14",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.68,
+        0.52,
+        0.34
+      ],
+      "dimensions": [
+        0.052,
+        0.052,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_15",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.68,
+        0.64,
+        0.84
+      ],
+      "dimensions": [
+        0.08,
+        0.08,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_16",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.24,
+        0.72,
+        0.82
+      ],
+      "dimensions": [
+        0.064,
+        0.064,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_17",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.24,
+        0.72,
+        0.84
+      ],
+      "dimensions": [
+        0.056,
+        0.056,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_18",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.52,
+        0.5,
+        0.56
+      ],
+      "dimensions": [
+        0.044,
+        0.044,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.48,
+        0.48,
+        0.44
+      ],
+      "dimensions": [
+        0.064,
+        0.064,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.38,
+        0.6,
+        0.34
+      ],
+      "dimensions": [
+        0.076,
+        0.076,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.72,
+        0.42,
+        0.5
+      ],
+      "dimensions": [
+        0.056,
+        0.056,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.44,
+        0.52,
+        0.76
+      ],
+      "dimensions": [
+        0.068,
+        0.068,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_6",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.32,
+        0.68,
+        0.56
+      ],
+      "dimensions": [
+        0.052,
+        0.052,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_7",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.56,
+        0.38,
+        0.28
+      ],
+      "dimensions": [
+        0.048,
+        0.048,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_8",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.36,
+        0.42,
+        0.22
+      ],
+      "dimensions": [
+        0.056,
+        0.056,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bokeh_9",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.36,
+        0.62,
+        0.68
+      ],
+      "dimensions": [
+        0.064,
+        0.064,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bokeh"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Bush_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.85,
+        1.35,
+        0.38
+      ],
+      "dimensions": [
+        0.9085,
+        0.9207,
+        0.7857
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Bush_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.42,
+        1.65,
+        0.48
+      ],
+      "dimensions": [
+        1.0662,
+        1.0631,
+        0.8243
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Bush_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -1.28,
+        1.15,
+        0.32
+      ],
+      "dimensions": [
+        0.843,
+        0.8299,
+        0.7227
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Bush_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.65,
+        1.78,
+        0.72
+      ],
+      "dimensions": [
+        0.8769,
+        0.8708,
+        0.8204
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Bush_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.58,
+        1.55,
+        0.24
+      ],
+      "dimensions": [
+        0.6209,
+        0.6316,
+        0.4874
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Bush_6",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.85,
+        1.45,
+        0.22
+      ],
+      "dimensions": [
+        0.5998,
+        0.585,
+        0.4986
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Bush_7",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -1.52,
+        0.55,
+        0.22
+      ],
+      "dimensions": [
+        0.6739,
+        0.68,
+        0.6006
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Canopy_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.44,
+        0.85,
+        1.08
+      ],
+      "dimensions": [
+        0.6434,
+        0.6469,
+        0.5392
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Canopy_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.72,
+        0.78,
+        1.15
+      ],
+      "dimensions": [
+        0.6954,
+        0.7048,
+        0.5703
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Canopy_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.2,
+        0.96,
+        1.12
+      ],
+      "dimensions": [
+        0.4905,
+        0.4898,
+        0.4423
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Canopy_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.6,
+        1.05,
+        0.96
+      ],
+      "dimensions": [
+        0.5757,
+        0.5715,
+        0.4975
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf_Deep"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Canopy_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.95,
+        0.85,
+        1.1
+      ],
+      "dimensions": [
+        0.663,
+        0.6856,
+        0.5523
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Canopy_6",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.34,
+        1.08,
+        0.94
+      ],
+      "dimensions": [
+        0.4703,
+        0.4643,
+        0.4005
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Leaf"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Divine_Halo",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.78,
+        0.6
+      ],
+      "dimensions": [
+        2.3,
+        0.0,
+        2.3
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Divine_Halo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Fence_Panel",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.85,
+        1.85,
+        0.31
+      ],
+      "dimensions": [
+        1.35,
+        0.04,
+        0.62
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Fence"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Fence_Post_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.22,
+        1.83,
+        0.37
+      ],
+      "dimensions": [
+        0.044,
+        0.0418,
+        0.74
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Fence"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 22,
+      "polygons": 30
+    },
+    {
+      "name": "Garden_Fence_Post_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.54,
+        1.83,
+        0.37
+      ],
+      "dimensions": [
+        0.044,
+        0.0418,
+        0.74
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Fence"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 22,
+      "polygons": 30
+    },
+    {
+      "name": "Garden_Fence_Post_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.86,
+        1.83,
+        0.37
+      ],
+      "dimensions": [
+        0.044,
+        0.0418,
+        0.74
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Fence"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 22,
+      "polygons": 30
+    },
+    {
+      "name": "Garden_Fence_Post_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.18,
+        1.83,
+        0.37
+      ],
+      "dimensions": [
+        0.044,
+        0.0418,
+        0.74
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Fence"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 22,
+      "polygons": 30
+    },
+    {
+      "name": "Garden_Fence_Post_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.48,
+        1.83,
+        0.37
+      ],
+      "dimensions": [
+        0.044,
+        0.0418,
+        0.74
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Fence"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 22,
+      "polygons": 30
+    },
+    {
+      "name": "Garden_Ground",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "dimensions": [
+        10.0,
+        10.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Earth"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Hut_Eaves",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.38,
+        1.02,
+        1.38
+      ],
+      "dimensions": [
+        1.92,
+        1.82,
+        0.08
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Door"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Hut_Plinth",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.62,
+        1.15,
+        0.12
+      ],
+      "dimensions": [
+        1.55,
+        1.45,
+        0.24
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Plinth_Earth"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Hut_Post_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.96,
+        0.56,
+        0.61
+      ],
+      "dimensions": [
+        0.056,
+        0.0551,
+        1.22
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 54
+    },
+    {
+      "name": "Garden_Hut_Post_1_Node_0",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.96,
+        0.56,
+        0.26
+      ],
+      "dimensions": [
+        0.0728,
+        0.0728,
+        0.0055
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Post_1_Node_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.96,
+        0.56,
+        0.68
+      ],
+      "dimensions": [
+        0.0728,
+        0.0728,
+        0.0055
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Post_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.24,
+        0.56,
+        0.62
+      ],
+      "dimensions": [
+        0.064,
+        0.063,
+        1.24
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 54
+    },
+    {
+      "name": "Garden_Hut_Post_2_Node_0",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.24,
+        0.56,
+        0.26
+      ],
+      "dimensions": [
+        0.0832,
+        0.0832,
+        0.0063
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Post_2_Node_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.24,
+        0.56,
+        0.68
+      ],
+      "dimensions": [
+        0.0832,
+        0.0832,
+        0.0063
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Post_2_Node_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.24,
+        0.56,
+        1.12
+      ],
+      "dimensions": [
+        0.0832,
+        0.0832,
+        0.0063
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Post_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.04,
+        1.28,
+        0.61
+      ],
+      "dimensions": [
+        0.056,
+        0.0551,
+        1.22
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 54
+    },
+    {
+      "name": "Garden_Hut_Post_3_Node_0",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.04,
+        1.28,
+        0.26
+      ],
+      "dimensions": [
+        0.0728,
+        0.0728,
+        0.0055
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Post_3_Node_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.04,
+        1.28,
+        0.68
+      ],
+      "dimensions": [
+        0.0728,
+        0.0728,
+        0.0055
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo_Node"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 128,
+      "polygons": 128
+    },
+    {
+      "name": "Garden_Hut_Roof",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.42,
+        1.05,
+        1.46
+      ],
+      "dimensions": [
+        1.85,
+        1.75,
+        0.16
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Thatch"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Hut_Step_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.82,
+        0.72,
+        0.055
+      ],
+      "dimensions": [
+        0.36,
+        0.34,
+        0.11
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Plinth_Earth"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Hut_Step_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.94,
+        0.74,
+        0.085
+      ],
+      "dimensions": [
+        0.24,
+        0.28,
+        0.17
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Plinth_Earth"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Hut_Wall",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        1.76,
+        1.18,
+        0.83
+      ],
+      "dimensions": [
+        1.18,
+        1.15,
+        1.18
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Bamboo"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Garden_Mango_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.28,
+        0.72,
+        0.96
+      ],
+      "dimensions": [
+        0.0574,
+        0.0577,
+        0.0789
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.4,
+        0.68,
+        0.86
+      ],
+      "dimensions": [
+        0.0542,
+        0.055,
+        0.073
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.52,
+        0.72,
+        0.94
+      ],
+      "dimensions": [
+        0.051,
+        0.0509,
+        0.0755
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.64,
+        0.7,
+        0.82
+      ],
+      "dimensions": [
+        0.0553,
+        0.0549,
+        0.0784
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.48,
+        0.78,
+        0.79
+      ],
+      "dimensions": [
+        0.0552,
+        0.057,
+        0.0754
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_6",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.74,
+        0.74,
+        0.92
+      ],
+      "dimensions": [
+        0.0534,
+        0.0527,
+        0.0746
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_7",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.35,
+        0.82,
+        0.9
+      ],
+      "dimensions": [
+        0.0533,
+        0.0527,
+        0.0774
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_8",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.58,
+        0.76,
+        1.02
+      ],
+      "dimensions": [
+        0.0553,
+        0.0573,
+        0.0767
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mango_Fruit"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 178,
+      "polygons": 192
+    },
+    {
+      "name": "Garden_Mango_Trunk",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.96,
+        1.35,
+        0.8
+      ],
+      "dimensions": [
+        0.19,
+        0.1852,
+        1.65
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Tree_Bark"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 30,
+      "polygons": 42
+    },
+    {
+      "name": "Garden_Sunbeam_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.4856,
+        0.82,
+        0.8782
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_10",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.5024,
+        0.82,
+        0.8437
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.3889,
+        0.82,
+        1.0089
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.275,
+        0.82,
+        1.0963
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.1516,
+        0.82,
+        1.1487
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        -0.0384,
+        0.82,
+        1.1687
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_6",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.0955,
+        0.82,
+        1.1616
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_7",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.2237,
+        0.82,
+        1.1224
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_8",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.3386,
+        0.82,
+        1.0534
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Garden_Sunbeam_9",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "VillageGarden"
+      ],
+      "location": [
+        0.4334,
+        0.82,
+        0.9586
+      ],
+      "dimensions": [
+        0.14,
+        1.45,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Sunbeam"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 4,
+      "polygons": 1
+    },
+    {
+      "name": "Light_Chest",
+      "type": "LIGHT",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        -0.4,
+        0.48
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Light_Fill",
+      "type": "LIGHT",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        -0.9,
+        -2.2,
+        1.5
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Light_Halo",
+      "type": "LIGHT",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        1.1,
+        1.15
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Light_Key",
+      "type": "LIGHT",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        1.7,
+        -2.3,
+        2.5
+      ],
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0
+    },
+    {
+      "name": "Thakur_Arm_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1515,
+        0.1578,
+        0.3017
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 170,
+      "polygons": 180
+    },
+    {
+      "name": "Thakur_Arm_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1683,
+        0.1377,
+        0.3089
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 170,
+      "polygons": 180
+    },
+    {
+      "name": "Thakur_Brow_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0418,
+        0.0199,
+        0.0098
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "BrowThick",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Brow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 80,
+      "polygons": 57
+    },
+    {
+      "name": "Thakur_Brow_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0418,
+        0.0199,
+        0.0098
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "BrowThick",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Brow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 80,
+      "polygons": 57
+    },
+    {
+      "name": "Thakur_Crease_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0344,
+        0.0147,
+        0.0038
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Lash"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 48,
+      "polygons": 30
+    },
+    {
+      "name": "Thakur_Crease_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0344,
+        0.0147,
+        0.0038
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Lash"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 48,
+      "polygons": 30
+    },
+    {
+      "name": "Thakur_Dhoti",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.3925,
+        0.3472,
+        0.1537
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 1440,
+      "polygons": 1440
+    },
+    {
+      "name": "Thakur_Dhoti_Center",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.324,
+        0.2676,
+        0.1507
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 830,
+      "polygons": 864
+    },
+    {
+      "name": "Thakur_Dhoti_Knee_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2951,
+        0.247,
+        0.1466
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 830,
+      "polygons": 864
+    },
+    {
+      "name": "Thakur_Dhoti_Knee_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2951,
+        0.2518,
+        0.1466
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 830,
+      "polygons": 864
+    },
+    {
+      "name": "Thakur_Ear_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0375,
+        0.0221,
+        0.063
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "Thakur_Ear_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0375,
+        0.0221,
+        0.063
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "Thakur_EarDetail_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0038,
+        0.0,
+        0.0217
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ear_Detail"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 36,
+      "polygons": 22
+    },
+    {
+      "name": "Thakur_EarDetail_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0038,
+        0.0,
+        0.0217
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ear_Detail"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 36,
+      "polygons": 22
+    },
+    {
+      "name": "Thakur_Eye_L_Hi1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0066,
+        0.0024,
+        0.0064
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Highlight"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Eye_L_Hi2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.003,
+        0.0016,
+        0.003
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Highlight"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Eye_L_Iris",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.024,
+        0.0066,
+        0.0224
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Iris"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_L_IrisGlow",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0169,
+        0.0043,
+        0.0092
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Iris_Glow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_L_IrisTop",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.02,
+        0.0047,
+        0.01
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Iris_Dark"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_L_Pupil",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0126,
+        0.0037,
+        0.0128
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Pupil"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_L_Sclera",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0428,
+        0.0128,
+        0.0232
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Sclera"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_R_Hi1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0066,
+        0.0024,
+        0.0064
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Highlight"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Eye_R_Hi2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.003,
+        0.0016,
+        0.003
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Highlight"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Eye_R_Iris",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.024,
+        0.0066,
+        0.0224
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Iris"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_R_IrisGlow",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0169,
+        0.0043,
+        0.0092
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Iris_Glow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_R_IrisTop",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.02,
+        0.0047,
+        0.01
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Iris_Dark"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_R_Pupil",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0126,
+        0.0037,
+        0.0128
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Pupil"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Eye_R_Sclera",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0428,
+        0.0128,
+        0.0232
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Eye_Sclera"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 478,
+      "polygons": 504
+    },
+    {
+      "name": "Thakur_Finger_L_Index",
+      "type": "MESH",
+      "parent": "Thakur_Hand_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0193,
+        0.0322,
+        0.0247
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_L_Middle",
+      "type": "MESH",
+      "parent": "Thakur_Hand_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0213,
+        0.037,
+        0.027
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_L_Pinky",
+      "type": "MESH",
+      "parent": "Thakur_Hand_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0162,
+        0.0262,
+        0.0221
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_L_Ring",
+      "type": "MESH",
+      "parent": "Thakur_Hand_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0197,
+        0.0334,
+        0.0261
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_L_Thumb",
+      "type": "MESH",
+      "parent": "Thakur_Hand_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0263,
+        0.0219,
+        0.0233
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_R_Index",
+      "type": "MESH",
+      "parent": "Thakur_Hand_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0188,
+        0.0325,
+        0.0243
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_R_Middle",
+      "type": "MESH",
+      "parent": "Thakur_Hand_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0207,
+        0.0374,
+        0.0264
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_R_Pinky",
+      "type": "MESH",
+      "parent": "Thakur_Hand_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0158,
+        0.0265,
+        0.0218
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_R_Ring",
+      "type": "MESH",
+      "parent": "Thakur_Hand_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0191,
+        0.0337,
+        0.0256
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Finger_R_Thumb",
+      "type": "MESH",
+      "parent": "Thakur_Hand_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0261,
+        0.0224,
+        0.0231
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Foot_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0702,
+        0.134,
+        0.0479
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 74,
+      "polygons": 84
+    },
+    {
+      "name": "Thakur_Foot_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0969,
+        0.1301,
+        0.051
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 74,
+      "polygons": 84
+    },
+    {
+      "name": "Thakur_Forearm_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1531,
+        0.1642,
+        0.1309
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 102,
+      "polygons": 120
+    },
+    {
+      "name": "Thakur_Forearm_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1531,
+        0.1642,
+        0.1309
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 102,
+      "polygons": 120
+    },
+    {
+      "name": "Thakur_FrontFoot_Main",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.176,
+        0.112,
+        0.0438
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 122,
+      "polygons": 144
+    },
+    {
+      "name": "Thakur_FrontToe_1",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.032,
+        0.025,
+        0.0217
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_FrontToe_2",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0283,
+        0.0203,
+        0.0168
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_FrontToe_3",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0252,
+        0.0188,
+        0.0154
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_FrontToe_4",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0222,
+        0.0177,
+        0.0143
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_FrontToe_5",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0183,
+        0.0165,
+        0.0132
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_Hair_Cap",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2032,
+        0.156,
+        0.1851
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Hair"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 3169,
+      "polygons": 3168
+    },
+    {
+      "name": "Thakur_Hair_Lock_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0072,
+        0.021,
+        0.0445
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "LockSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Hair"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 60,
+      "polygons": 45
+    },
+    {
+      "name": "Thakur_Hair_Lock_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0072,
+        0.021,
+        0.0445
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "LockSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Hair"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 60,
+      "polygons": 45
+    },
+    {
+      "name": "Thakur_Hair_Swoop",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.118,
+        0.0448,
+        0.0324
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "SwoopSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Hair"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 224,
+      "polygons": 189
+    },
+    {
+      "name": "Thakur_Hand_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.045,
+        0.0503,
+        0.0231
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 146,
+      "polygons": 160
+    },
+    {
+      "name": "Thakur_Hand_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0448,
+        0.0506,
+        0.0225
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 146,
+      "polygons": 160
+    },
+    {
+      "name": "Thakur_Head",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1786,
+        0.1685,
+        0.218
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 2754,
+      "polygons": 2816
+    },
+    {
+      "name": "Thakur_LapFinger_L_Index",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0235,
+        0.0277,
+        0.0286
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_L_Middle",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0237,
+        0.0297,
+        0.0289
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_L_Pinky",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0222,
+        0.0231,
+        0.0273
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_L_Ring",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0232,
+        0.0274,
+        0.0284
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_L_Thumb",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0184,
+        0.0232,
+        0.0202
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 48
+    },
+    {
+      "name": "Thakur_LapFinger_R_Index",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0235,
+        0.0277,
+        0.0286
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_R_Middle",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0237,
+        0.0297,
+        0.0289
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_R_Pinky",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0222,
+        0.0231,
+        0.0273
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_R_Ring",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0232,
+        0.0274,
+        0.0284
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 50,
+      "polygons": 60
+    },
+    {
+      "name": "Thakur_LapFinger_R_Thumb",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0184,
+        0.0232,
+        0.0202
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 38,
+      "polygons": 48
+    },
+    {
+      "name": "Thakur_LapHand_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0463,
+        0.0477,
+        0.023
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "Thakur_LapHand_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0463,
+        0.0477,
+        0.023
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "Thakur_Lash_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0455,
+        0.0216,
+        0.0147
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "LashThick",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Lash"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 96,
+      "polygons": 69
+    },
+    {
+      "name": "Thakur_Lash_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0455,
+        0.0216,
+        0.0147
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "LashThick",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Lash"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 96,
+      "polygons": 69
+    },
+    {
+      "name": "Thakur_Leg_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1626,
+        0.2161,
+        0.1736
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 194,
+      "polygons": 204
+    },
+    {
+      "name": "Thakur_Leg_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1798,
+        0.1948,
+        0.162
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 194,
+      "polygons": 204
+    },
+    {
+      "name": "Thakur_LowerLid_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0301,
+        0.0133,
+        0.0075
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Lash"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 42,
+      "polygons": 26
+    },
+    {
+      "name": "Thakur_LowerLid_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0301,
+        0.0133,
+        0.0075
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Lash"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 42,
+      "polygons": 26
+    },
+    {
+      "name": "Thakur_Mat",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        1.38,
+        0.86,
+        0.016
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mat"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 8,
+      "polygons": 6
+    },
+    {
+      "name": "Thakur_Mouth_Line",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.04,
+        0.0012,
+        0.0068
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Mouth"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 72,
+      "polygons": 46
+    },
+    {
+      "name": "Thakur_Mouth_LowerLip",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.022,
+        0.002,
+        0.0034
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Lip_Soft"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 64,
+      "polygons": 45
+    },
+    {
+      "name": "Thakur_Neck",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.164,
+        0.096,
+        0.153
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 170,
+      "polygons": 196
+    },
+    {
+      "name": "Thakur_Nose",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0112,
+        0.0124,
+        0.0172
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Nose_Accent",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0095,
+        0.0015,
+        0.0017
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Nose_Shadow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 36,
+      "polygons": 22
+    },
+    {
+      "name": "Thakur_Nostril_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0026,
+        0.0014,
+        0.0016
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Nose_Shadow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Nostril_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0026,
+        0.0014,
+        0.0016
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Nose_Shadow"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 262,
+      "polygons": 280
+    },
+    {
+      "name": "Thakur_Toe_L_1",
+      "type": "MESH",
+      "parent": "Thakur_Foot_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0171,
+        0.0289,
+        0.0215
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_L_2",
+      "type": "MESH",
+      "parent": "Thakur_Foot_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0137,
+        0.0235,
+        0.0174
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_L_3",
+      "type": "MESH",
+      "parent": "Thakur_Foot_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0129,
+        0.0222,
+        0.0163
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_L_4",
+      "type": "MESH",
+      "parent": "Thakur_Foot_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0117,
+        0.0198,
+        0.0148
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_L_5",
+      "type": "MESH",
+      "parent": "Thakur_Foot_L",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0104,
+        0.0173,
+        0.013
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_R_1",
+      "type": "MESH",
+      "parent": "Thakur_Foot_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0222,
+        0.0283,
+        0.0224
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_R_2",
+      "type": "MESH",
+      "parent": "Thakur_Foot_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0179,
+        0.0229,
+        0.0181
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_R_3",
+      "type": "MESH",
+      "parent": "Thakur_Foot_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0169,
+        0.0216,
+        0.017
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_R_4",
+      "type": "MESH",
+      "parent": "Thakur_Foot_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0152,
+        0.0193,
+        0.0153
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Toe_R_5",
+      "type": "MESH",
+      "parent": "Thakur_Foot_R",
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0134,
+        0.0169,
+        0.0135
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 92,
+      "polygons": 104
+    },
+    {
+      "name": "Thakur_Torso",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2,
+        0.167,
+        0.395
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Skin"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 145,
+      "polygons": 144
+    },
+    {
+      "name": "Thakur_Uttoriyo",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.634,
+        0.4239,
+        0.44
+      ],
+      "hide_render": true,
+      "modifiers": [],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 1768,
+      "polygons": 1768
+    },
+    {
+      "name": "Thakur_Uttoriyo_Back",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.21,
+        0.0944,
+        0.3281
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "ClothSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 360,
+      "polygons": 323
+    },
+    {
+      "name": "Thakur_Uttoriyo_Inner",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.244,
+        0.1999,
+        0.3224
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "ClothSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 1977,
+      "polygons": 1976
+    },
+    {
+      "name": "Thakur_Uttoriyo_Shawl_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2382,
+        0.2546,
+        0.3143
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "ClothSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 1064,
+      "polygons": 999
+    },
+    {
+      "name": "Thakur_Uttoriyo_Shawl_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2382,
+        0.2548,
+        0.3143
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "ClothSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 1064,
+      "polygons": 999
+    },
+    {
+      "name": "Thakur_Uttoriyo_Tail_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1495,
+        0.15,
+        0.0809
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "ClothSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 224,
+      "polygons": 195
+    },
+    {
+      "name": "Thakur_Uttoriyo_Tail_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1495,
+        0.15,
+        0.0809
+      ],
+      "hide_render": false,
+      "modifiers": [
+        {
+          "name": "ClothSolid",
+          "type": "SOLIDIFY",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "materials": [
+        "M_Ghibli_Cloth_White"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 224,
+      "polygons": 195
+    },
+    {
+      "name": "ThakurInk_Dhoti_Center",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.3288,
+        0.2723,
+        0.1555
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 830,
+      "polygons": 864
+    },
+    {
+      "name": "ThakurInk_Dhoti_Knee_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2999,
+        0.2518,
+        0.1514
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 830,
+      "polygons": 864
+    },
+    {
+      "name": "ThakurInk_Dhoti_Knee_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2999,
+        0.2565,
+        0.1513
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 830,
+      "polygons": 864
+    },
+    {
+      "name": "ThakurInk_Ear_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0413,
+        0.0262,
+        0.0671
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "ThakurInk_Ear_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0416,
+        0.0262,
+        0.0671
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "ThakurInk_Forearm_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1577,
+        0.169,
+        0.1354
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 102,
+      "polygons": 120
+    },
+    {
+      "name": "ThakurInk_Forearm_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1577,
+        0.169,
+        0.1354
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 102,
+      "polygons": 120
+    },
+    {
+      "name": "ThakurInk_FrontFoot_Main",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1808,
+        0.1165,
+        0.0483
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 122,
+      "polygons": 144
+    },
+    {
+      "name": "ThakurInk_Hair_Cap",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2078,
+        0.1608,
+        0.1891
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 3169,
+      "polygons": 3168
+    },
+    {
+      "name": "ThakurInk_Head",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1827,
+        0.1726,
+        0.2221
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 2754,
+      "polygons": 2816
+    },
+    {
+      "name": "ThakurInk_LapHand_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0511,
+        0.0524,
+        0.0278
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "ThakurInk_LapHand_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.0511,
+        0.0524,
+        0.0278
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 362,
+      "polygons": 384
+    },
+    {
+      "name": "ThakurInk_Neck",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1681,
+        0.0996,
+        0.1578
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 170,
+      "polygons": 196
+    },
+    {
+      "name": "ThakurInk_Uttoriyo_Back",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2145,
+        0.0982,
+        0.3317
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 720,
+      "polygons": 718
+    },
+    {
+      "name": "ThakurInk_Uttoriyo_Inner",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2487,
+        0.2047,
+        0.3268
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 3954,
+      "polygons": 4004
+    },
+    {
+      "name": "ThakurInk_Uttoriyo_Shawl_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2416,
+        0.2587,
+        0.318
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 2128,
+      "polygons": 2126
+    },
+    {
+      "name": "ThakurInk_Uttoriyo_Shawl_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.2416,
+        0.259,
+        0.318
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 2128,
+      "polygons": 2126
+    },
+    {
+      "name": "ThakurInk_Uttoriyo_Tail_L",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1541,
+        0.153,
+        0.0853
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 448,
+      "polygons": 446
+    },
+    {
+      "name": "ThakurInk_Uttoriyo_Tail_R",
+      "type": "MESH",
+      "parent": null,
+      "collections": [
+        "Scene Collection"
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        0.1541,
+        0.153,
+        0.0853
+      ],
+      "hide_render": false,
+      "modifiers": [],
+      "materials": [
+        "M_Ink"
+      ],
+      "shape_keys": [],
+      "vertex_groups": [],
+      "vertex_group_count": 0,
+      "verts": 448,
+      "polygons": 446
+    }
+  ]
+}
