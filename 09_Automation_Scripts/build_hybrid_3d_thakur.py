@@ -17,7 +17,7 @@ import bpy
 ROOT = Path(__file__).resolve().parent.parent
 RIG_IN = ROOT / "02_Rigs_And_Armatures" / "Rigify_Child_Armature.blend"
 REF_IMG = ROOT / "Divine Glow in a Village Garden.png"
-HEAD_TEX = ROOT / "05_Scene_Compositions" / "SC01_25D_Multiplane" / "Layers" / "head_baked_seamless.png"
+HEAD_TEX = ROOT / "01_3D_Models" / "Textures" / "thakur_face_baked.png"
 RIG_OUT = ROOT / "02_Rigs_And_Armatures" / "Thakur_Hybrid_3D_Rig.blend"
 PREVIEWS = ROOT / "06_Render_Outputs" / "Previews"
 GLB_OUT = ROOT / "06_Render_Outputs" / "thakur_hybrid_3d.glb"

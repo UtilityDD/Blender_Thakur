@@ -30,7 +30,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent.parent
 RIG_IN = ROOT / "02_Rigs_And_Armatures" / "Rigify_Child_Armature.blend"
 REF_B = ROOT / "05_Scene_Compositions" / "SC01_Refinement" / "IMAGE_B_MASTER_REF.jpg"
-HEAD_TEX = ROOT / "05_Scene_Compositions" / "SC01_25D_Multiplane" / "Layers" / "head_baked_seamless.png"
+HEAD_TEX = ROOT / "01_3D_Models" / "Textures" / "thakur_face_baked.png"
 OUT_DIR = ROOT / "05_Scene_Compositions" / "SC01_Refinement"
 MASTER_BLEND = ROOT / "02_Rigs_And_Armatures" / "Thakur_Refined_Master.blend"
 HYBRID_BLEND = ROOT / "02_Rigs_And_Armatures" / "Thakur_Hybrid_3D_Rig.blend"

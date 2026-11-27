@@ -4,6 +4,10 @@
 **Blender Version**: Blender 5.3 (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`)  
 **Master Entrypoint**: `09_Automation_Scripts/build_finished_thakur.py`
 
+> **🔒 LOCKED PROJECT RULE (User Directive — 2026-11-27):**  
+> **PURE 3D BLENDER PIPELINE ONLY — DO NOT ADD OR KEEP 2.5D HAND-PAINTED CUTOUT SCENES/ASSETS.**  
+> All characters, props, rigs, and scenes in this repository must follow the true 3D Blender NPR pipeline (`WORK_PIPELINE.md`). Shared 3D textures live under `01_3D_Models/Textures/`.
+
 ---
 
 ## ✅ Completed by Antigravity (2026-11-26 17:28 IST)

@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "05_Scene_Compositions" / "SC01_Refinement" / "IMAGE_B_MASTER_REF.jpg"
-OUT = ROOT / "05_Scene_Compositions" / "SC01_25D_Multiplane" / "Layers" / "head_baked_seamless.png"
+OUT = ROOT / "01_3D_Models" / "Textures" / "thakur_face_baked.png"
 
 
 def main():
