@@ -1,69 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balak Thakur — Studio Preview Gallery &amp; Live 3D Animation Viewer</title>
-<style>
-  :root {
-    --bg: #1a1814;
-    --panel: #24201a;
-    --border: #3a3328;
-    --gold: #f5cf7a;
-    --text: #f3ece0;
-    --muted: #b8ad99;
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; min-height: 100%;
-    background: var(--bg); color: var(--text);
-    font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
-  }
-  header {
-    position: sticky; top: 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 22px; background: rgba(26,24,20,0.94);
-    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
-  }
-  header h1 { margin: 0; font-size: 16px; color: var(--gold); letter-spacing: 0.3px; }
-  .tabs { display: flex; gap: 8px; }
-  .tab {
-    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
-    padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
-  }
-  .tab.active { background: var(--gold); color: #1a1814; border-color: var(--gold); }
-  main { max-width: 1440px; margin: 0 auto; padding: 22px; }
-  h2 { margin: 22px 0 12px; font-size: 15px; color: var(--gold); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  .grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 12px; overflow: hidden;
-  }
-  .card img { display: block; width: 100%; height: 240px; object-fit: cover; background: #111; }
-  .card .cap { padding: 10px 14px; }
-  .card .cap b { display: block; color: var(--text); font-size: 14px; }
-  .card .cap span { color: var(--muted); font-size: 12px; }
-  #viewerWrap { display: none; position: relative; height: calc(100vh - 58px); background: #c6d3a4; }
-  #viewerWrap.active { display: block; }
-  #galleryWrap.hidden { display: none; }
-  #hud {
-    position: absolute; left: 16px; right: 16px; bottom: 16px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    color: #2a2418; background: rgba(255, 248, 230, 0.94);
-    border-radius: 12px; padding: 10px 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.22);
-  }
-  #hud button {
-    background: #2a2418; color: #fff8e6; border: none; border-radius: 6px;
-    padding: 6px 12px; cursor: pointer; font-weight: 600; font-size: 12px;
-  }
-  #hud button.alt { background: #e8d8b0; color: #2a2418; }
-  #scrubber { flex: 1; min-width: 180px; accent-color: #8c5a2b; }
-  #frameLabel { font-weight: 700; min-width: 110px; font-size: 12px; }
-</style>
-<script type="importmap">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balak Thakur — Studio Preview Gallery &amp; Live 3D Animation Viewer</title>
+  <style>
+    :root {
+      --bg: #1a1814;
+      --panel: #24201a;
+      --border: #3a3328;
+      --gold: #f5cf7a;
+      --text: #f3ece0;
+      --muted: #b8ad99;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 22px;
+      background: rgba(26, 24, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab.active {
+      background: var(--gold);
+      color: #1a1814;
+      border-color: var(--gold);
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    h2 {
+      margin: 22px 0 12px;
+      font-size: 15px;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #111;
+    }
+
+    .card .cap {
+      padding: 10px 14px;
+    }
+
+    .card .cap b {
+      display: block;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .card .cap span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    #viewerWrap {
+      display: none;
+      position: relative;
+      height: calc(100vh - 58px);
+      background: #c6d3a4;
+    }
+
+    #viewerWrap.active {
+      display: block;
+    }
+
+    #galleryWrap.hidden {
+      display: none;
+    }
+
+    #hud {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      color: #2a2418;
+      background: rgba(255, 248, 230, 0.94);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    #hud button {
+      background: #2a2418;
+      color: #fff8e6;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    #hud button.alt {
+      background: #e8d8b0;
+      color: #2a2418;
+    }
+
+    #scrubber {
+      flex: 1;
+      min-width: 180px;
+      accent-color: #8c5a2b;
+    }
+
+    #frameLabel {
+      font-weight: 700;
+      min-width: 110px;
+      font-size: 12px;
+    }
+  </style>
+  <script type="importmap">
 {
   "imports": {
     "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
@@ -72,392 +187,446 @@
 }
 </script>
 </head>
+
 <body>
-<header>
-  <h1>Param Bismoy Balak Thakur — Live Studio Preview</h1>
-  <div class="tabs">
-    <button class="tab active" id="btnGallery">Visual Gallery</button>
-    <button class="tab" id="btn3D">Live 3D &amp; Animation</button>
+  <header>
+    <h1>Param Bismoy Balak Thakur — Live Studio Preview</h1>
+    <div class="tabs">
+      <button class="tab active" id="btnGallery">Visual Gallery</button>
+      <button class="tab" id="btn3D">Live 3D &amp; Animation</button>
+    </div>
+  </header>
+
+  <main id="galleryWrap">
+    <h2>Episode 1 — Baba Lokenath (Refined 3D Model vs Reference)</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/lokenath_vs_ref.png?v=pass2"
+          alt="Lokenath reference comparison">
+        <div class="cap"><b>Baba Lokenath — Reference vs 3D Model</b><span>Side-by-side comparison against lokenath.jpg
+            (folded saffron robe, coiled jata, wavy beard, brass kamandalus, wooden backrest &amp; kharam)</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/lokenath_parts_face.png?v=pass2"
+          alt="Lokenath face close-up">
+        <div class="cap"><b>Baba Lokenath — Face Close-Up</b><span>Sculpted elder head, hooded eyes, flush tilak,
+            sweeping mustache, carved beard &amp; 3-tier coiled jata</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/lokenath_parts_3q.png?v=pass2" alt="Lokenath 3/4 view">
+        <div class="cap"><b>Baba Lokenath — 3/4 Studio View</b><span>Full 11-part sculpted 3D model exported to
+            lokenath_reference.glb</span></div>
+      </div>
+    </div>
+
+    <h2>Reference refinement — latest</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/front_vs_reference.png?v=calm"
+          alt="Illustration beside the refined front view">
+        <div class="cap"><b>Illustration beside the refined front view</b><span>IMAGE B on the left,
+            thakur_child_reference_refined on the right</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/front_reference_comparison.png?v=calm"
+          alt="Front orthographic comparison">
+        <div class="cap"><b>Front — neutral comparison</b><span>Orthographic seated pose, no garden</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/face_closeup.png?v=calm"
+          alt="Face close-up">
+        <div class="cap"><b>Face close-up</b><span>Oval face, brown eyes, cheek blush, small smile</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/three_quarter.png" alt="Three-quarter view">
+        <div class="cap"><b>Three-quarter</b><span>Seated on the woven mat</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/side.png" alt="Side view">
+        <div class="cap"><b>Side</b><span>Orthographic profile of the seated pose</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/cinematic_garden.png?v=calm"
+          alt="Cinematic garden render">
+        <div class="cap"><b>Cinematic garden</b><span>Cam_Hero in the existing village garden</span></div>
+      </div>
+    </div>
+
+    <h2>Output scenes</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="Previews/act1_f024.png" alt="Courtyard departure, seated">
+        <div class="cap"><b>SC01 Courtyard Departure — Act 1</b><span>THAKUR_SCENE_DEPARTURE_V001 · seated
+            contemplation. Open Live 3D to orbit and scrub all 288 frames.</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/act2_f116.png" alt="Courtyard departure, rising">
+        <div class="cap"><b>SC01 Courtyard Departure — Act 2</b><span>Frame 116 · rising from the mat</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/act3_f180.png" alt="Courtyard departure, turn">
+        <div class="cap"><b>SC01 Courtyard Departure — Act 3</b><span>Frame 180 · 180° turn toward the courtyard</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Previews/act4_f252.png" alt="Courtyard departure, walk">
+        <div class="cap"><b>SC01 Courtyard Departure — Act 4</b><span>Frame 252 · barefoot walk into depth</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/cin_shot1_preview.png" alt="Episode 1 garden cinematic">
+        <div class="cap"><b>Episode 1 — Garden cinematic</b><span>3D Thakur inside the painted garden plate</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/cin_shot2a_preview.png" alt="Baradi gate">
+        <div class="cap"><b>Episode 1 — Baradi banyan gate</b><span>Night push-in through the ashram gate</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/cin_shot2b_preview.png" alt="Dhuni veranda">
+        <div class="cap"><b>Episode 1 — Dhuni veranda</b><span>3D Thakur beside the fire in the painted ashram</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/shot2_preview_wide.png" alt="Modeled ashram wide">
+        <div class="cap"><b>Episode 1 — Modeled ashram, wide</b><span>1919 Baradi night layout: hut, banyan, dhuni,
+            Lokenath and Jogesh</span></div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/shot2_preview_close.png" alt="Modeled ashram close">
+        <div class="cap"><b>Episode 1 — Modeled ashram, close</b><span>Dhuni close view of the same 3D layout</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="../05_Scene_Compositions/EP01_Blender_Clip/preview_shot1_intro.png" alt="Episode 1 intro">
+        <div class="cap"><b>Episode 1 — Intro still</b><span>3D garden intro with the Bengali title card</span></div>
+      </div>
+    </div>
+
+    <h2>1. Complete Episode 1 — Pure 3D Blender 1080p Masters</h2>
+    <div class="grid">
+      <div class="card">
+        <video controls playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;"
+          src="1080p_MP4/EP01_PARAM_BISMOY_FULL_3D_1080P.mp4"></video>
+        <div class="cap"><b>COMPLETE Episode 1 Master (3m 39s, 1080p 3D Blender + Full Bengali Audio)</b><span>Intro +
+            Scene 1 (Baradi Prophecy) → Scene 2 (Kaulipara Warning) → Scene 3 (Monsoon Omen) → Sacred Sunrise
+            Outro</span></div>
+      </div>
+      <div class="card">
+        <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;"
+          src="1080p_MP4/EP01_SC03_MONSOON_3D.mp4"></video>
+        <div class="cap"><b>Episode 1 — Scene 3: Baidik Bari Monsoon Omen (50.2s, 3D Blender + 3 VOs)</b><span>Monsoon
+            twilight rain → 3D Charubala Devi &amp; 3D Pagol Mystic courtyard omen</span></div>
+      </div>
+      <div class="card">
+        <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;"
+          src="1080p_MP4/EP01_OUTRO_3D.mp4"></video>
+        <div class="cap"><b>Episode 1 — Closing Sacred Sunrise Outro (31.4s, 3D Blender + Outro VO)</b><span>3D blooming
+            pink-gold sacred lotus floating over Bengal sunrise pond</span></div>
+      </div>
+      <div class="card">
+        <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;"
+          src="1080p_MP4/EP01_SC02_KAULIPARA_3D.mp4"></video>
+        <div class="cap"><b>Episode 1 — Scene 2: Kaulipara Padma Warning (55.8s, 3D Blender + All 4 Bengali
+            VOs)</b><span>Kaulipara dawn pan → 3D Harnath's Wife &amp; Village Elder at Tulsi Courtyard</span></div>
+      </div>
+      <div class="card">
+        <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;"
+          src="1080p_MP4/EP01_BLENDER_3D_REVIEW_CLIP.mp4"></video>
+        <div class="cap"><b>Episode 1 — Full Intro + Scene 1 Prophecy (82s, 3D Blender + All 5 Bengali
+            VOs)</b><span>Official Logo + 3D Balak Thakur Intro → Baradi Ashram Gate → 3D Baba Lokenath &amp; Jogesh
+            Prophecy Dialogue</span></div>
+      </div>
+      <div class="card">
+        <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;"
+          src="1080p_MP4/THAKUR_3D_DEPARTURE_PREVIEW.mp4"></video>
+        <div class="cap"><b>3D Blender Departure Preview (THAKUR_SCENE_DEPARTURE_V001.blend)</b><span>Full 288-frame
+            (12s) 3D rig: Sit → Stand Up → 180° Turn → Barefoot Walk</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/thakur_hybrid_3d_front.png" alt="Hybrid 3D Front">
+        <div class="cap"><b>3D Rig — Front View</b><span>68-bone 3D rig with seamless baked face texture</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/thakur_hybrid_3d_three_quarter.png" alt="Hybrid 3D Three-Quarter">
+        <div class="cap"><b>3D Rig — 3/4 Turn View</b><span>True 3D camera rotation on 68-bone rig</span></div>
+      </div>
+    </div>
+
+    <h2>2. Reference Target &amp; Base 3D Renders</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="../Divine Glow in a Village Garden.png" alt="Reference Target">
+        <div class="cap"><b>Reference Target</b><span>Divine Glow in a Village Garden.png</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/thakur_finished_seated.png" alt="Hero Seated Render">
+        <div class="cap"><b>Hero Seated Render (Blender 5.3 EEVEE)</b><span>thakur_finished_seated.png</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/thakur_finished_face.png" alt="Face Close-Up">
+        <div class="cap"><b>Face &amp; Hair Close-Up</b><span>thakur_finished_face.png</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/thakur_finished_three_quarter.png" alt="Three-Quarter View">
+        <div class="cap"><b>Three-Quarter Portrait</b><span>thakur_finished_three_quarter.png</span></div>
+      </div>
+    </div>
+
+    <h2>2. Milestone 2 &amp; 4 — Rig Pose Test &amp; 4-Act Departure Sequence (288 Frames)</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="Previews/thakur_rig_pose_test.png" alt="Rig Pose Test">
+        <div class="cap"><b>68-Bone Child Rig Pose Test</b><span>Head tilt + 02_serene_smile morph + shawl sway</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Previews/act1_f024.png" alt="Act 1">
+        <div class="cap"><b>Act 1 (Frame 024) — Seated Contemplation</b><span>Sukhasana breathing, blinks, serene
+            smile</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/act2_f116.png" alt="Act 2">
+        <div class="cap"><b>Act 2 (Frame 116) — Rising Transition</b><span>Vertical lift &amp; torso anticipation</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Previews/act3_f180.png" alt="Act 3">
+        <div class="cap"><b>Act 3 (Frame 180) — 180° Turnaround</b><span>Stepped pivot toward village courtyard</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Previews/act4_f252.png" alt="Act 4">
+        <div class="cap"><b>Act 4 (Frame 252) — Rear Departure</b><span>Receding into courtyard depth with cloth
+            drag</span></div>
+      </div>
+    </div>
+
+    <h2>3. Reusable Asset Library (01_3D_Models/Asset_Library)</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="Previews/asset_rural_village_set.png" alt="Rural Village Set">
+        <div class="cap"><b>Rural Village Set (73 Modular Objects)</b><span>Huts, fences, handpump, cart, lamps,
+            benches, rocks</span></div>
+      </div>
+      <div class="card">
+        <img src="Previews/asset_rural_village_demo.png" alt="Rural Village Demo">
+        <div class="cap"><b>Rural Village Demo Layout (186 Objects)</b><span>Pre-staged village establishing shot</span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="Previews/asset_howea_palm.png" alt="Howea Forsteriana Palm">
+        <div class="cap"><b>Howea Forsteriana Tropical Palms</b><span>Howea_f__A001 &amp; Howea_f__A002 (Blender
+            native)</span></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="viewerWrap">
+    <div id="hud">
+      <select id="modelSelect"
+        style="background:#2a2418;color:#fff8e6;border:none;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px;">
+        <option value="lokenath_reference.glb" selected>Episode 1 — Baba Lokenath (Refined 3D)</option>
+        <option value="ep01_sc03_monsoon.glb">Episode 1 — Scene 3: Monsoon Omen (Charu &amp; Pagol)</option>
+        <option value="ep01_outro_lotus.glb">Episode 1 — Closing Sacred 3D Lotus</option>
+        <option value="ep01_sc02_kaulipara.glb">Episode 1 — Scene 2: Kaulipara (Harnath's Wife &amp; Elder)</option>
+        <option value="thakur_hybrid_3d.glb">Balak Thakur — Refined 3D Rig</option>
+        <option value="thakur_animated_departure.glb">4-Act Animated Departure (288 Frames)</option>
+        <option value="thakur_child_reference_refined.glb">Reference Refined — Calm Seated</option>
+        <option value="ep01_lokenath_jogesh.glb">Episode 1 — Lokenath and Jogesh</option>
+        <option value="thakur_child_finished.glb">Base 3D Hero</option>
+      </select>
+      <button id="btnPlay">Pause</button>
+      <button class="alt" data-f="1">Act 1</button>
+      <button class="alt" data-f="92">Act 2</button>
+      <button class="alt" data-f="180">Act 3</button>
+      <button class="alt" data-f="230">Act 4</button>
+      <input id="scrubber" type="range" min="1" max="288" value="1">
+      <span id="frameLabel">Frame 1 / 288</span>
+    </div>
   </div>
-</header>
 
-<main id="galleryWrap">
-  <h2>Episode 1 — Baba Lokenath (Refined 3D Model vs Reference)</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/lokenath_vs_ref.png?v=pass2" alt="Lokenath reference comparison">
-      <div class="cap"><b>Baba Lokenath — Reference vs 3D Model</b><span>Side-by-side comparison against lokenath.jpg (folded saffron robe, coiled jata, wavy beard, brass kamandalus, wooden backrest &amp; kharam)</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/lokenath_parts_face.png?v=pass2" alt="Lokenath face close-up">
-      <div class="cap"><b>Baba Lokenath — Face Close-Up</b><span>Sculpted elder head, hooded eyes, flush tilak, sweeping mustache, carved beard &amp; 3-tier coiled jata</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/lokenath_parts_3q.png?v=pass2" alt="Lokenath 3/4 view">
-      <div class="cap"><b>Baba Lokenath — 3/4 Studio View</b><span>Full 11-part sculpted 3D model exported to lokenath_reference.glb</span></div>
-    </div>
-  </div>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-  <h2>Reference refinement — latest</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/front_vs_reference.png?v=calm" alt="Illustration beside the refined front view">
-      <div class="cap"><b>Illustration beside the refined front view</b><span>IMAGE B on the left, thakur_child_reference_refined on the right</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/front_reference_comparison.png?v=calm" alt="Front orthographic comparison">
-      <div class="cap"><b>Front — neutral comparison</b><span>Orthographic seated pose, no garden</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/face_closeup.png?v=calm" alt="Face close-up">
-      <div class="cap"><b>Face close-up</b><span>Oval face, brown eyes, cheek blush, small smile</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/three_quarter.png" alt="Three-quarter view">
-      <div class="cap"><b>Three-quarter</b><span>Seated on the woven mat</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/side.png" alt="Side view">
-      <div class="cap"><b>Side</b><span>Orthographic profile of the seated pose</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/SC01_Refinement/reference_refine/cinematic_garden.png?v=calm" alt="Cinematic garden render">
-      <div class="cap"><b>Cinematic garden</b><span>Cam_Hero in the existing village garden</span></div>
-    </div>
-  </div>
+    const btnGallery = document.getElementById("btnGallery");
+    const btn3D = document.getElementById("btn3D");
+    const galleryWrap = document.getElementById("galleryWrap");
+    const viewerWrap = document.getElementById("viewerWrap");
+    const btnPlay = document.getElementById("btnPlay");
+    const scrubber = document.getElementById("scrubber");
+    const frameLabel = document.getElementById("frameLabel");
 
-  <h2>Output scenes</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="Previews/act1_f024.png" alt="Courtyard departure, seated">
-      <div class="cap"><b>SC01 Courtyard Departure — Act 1</b><span>THAKUR_SCENE_DEPARTURE_V001 · seated contemplation. Open Live 3D to orbit and scrub all 288 frames.</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act2_f116.png" alt="Courtyard departure, rising">
-      <div class="cap"><b>SC01 Courtyard Departure — Act 2</b><span>Frame 116 · rising from the mat</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act3_f180.png" alt="Courtyard departure, turn">
-      <div class="cap"><b>SC01 Courtyard Departure — Act 3</b><span>Frame 180 · 180° turn toward the courtyard</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act4_f252.png" alt="Courtyard departure, walk">
-      <div class="cap"><b>SC01 Courtyard Departure — Act 4</b><span>Frame 252 · barefoot walk into depth</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/cin_shot1_preview.png" alt="Episode 1 garden cinematic">
-      <div class="cap"><b>Episode 1 — Garden cinematic</b><span>3D Thakur inside the painted garden plate</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/cin_shot2a_preview.png" alt="Baradi gate">
-      <div class="cap"><b>Episode 1 — Baradi banyan gate</b><span>Night push-in through the ashram gate</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/cin_shot2b_preview.png" alt="Dhuni veranda">
-      <div class="cap"><b>Episode 1 — Dhuni veranda</b><span>3D Thakur beside the fire in the painted ashram</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/shot2_preview_wide.png" alt="Modeled ashram wide">
-      <div class="cap"><b>Episode 1 — Modeled ashram, wide</b><span>1919 Baradi night layout: hut, banyan, dhuni, Lokenath and Jogesh</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/shot2_preview_close.png" alt="Modeled ashram close">
-      <div class="cap"><b>Episode 1 — Modeled ashram, close</b><span>Dhuni close view of the same 3D layout</span></div>
-    </div>
-    <div class="card">
-      <img src="../05_Scene_Compositions/EP01_Blender_Clip/preview_shot1_intro.png" alt="Episode 1 intro">
-      <div class="cap"><b>Episode 1 — Intro still</b><span>3D garden intro with the Bengali title card</span></div>
-    </div>
-  </div>
+    let initialized = false;
+    let renderer, camera, controls, scene, mixer, actions = [], clipDuration = 12.0;
+    let playing = true;
+    let pendingFrame = null;
+    const clock = new THREE.Clock();
 
-  <h2>1. 3D Blender Video Previews &amp; Hybrid 3D Rig</h2>
-  <div class="grid">
-    <div class="card">
-      <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/EP01_SC02_KAULIPARA_3D.mp4"></video>
-      <div class="cap"><b>Episode 1 — Scene 2: Kaulipara Padma Warning (55.8s, 3D Blender + All 4 Bengali VOs)</b><span>Kaulipara dawn pan → 3D Harnath's Wife &amp; Village Elder at Tulsi Courtyard</span></div>
-    </div>
-    <div class="card">
-      <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/EP01_BLENDER_3D_REVIEW_CLIP.mp4"></video>
-      <div class="cap"><b>Episode 1 — Full Intro + Scene 1 Prophecy (82s, 3D Blender + All 5 Bengali VOs)</b><span>Official Logo + 3D Balak Thakur Intro → Baradi Ashram Gate → 3D Baba Lokenath &amp; Jogesh Prophecy Dialogue</span></div>
-    </div>
-    <div class="card">
-      <video controls loop playsinline style="display:block;width:100%;height:240px;object-fit:cover;background:#111;" src="1080p_MP4/THAKUR_3D_DEPARTURE_PREVIEW.mp4"></video>
-      <div class="cap"><b>3D Blender Departure Preview (THAKUR_SCENE_DEPARTURE_V001.blend)</b><span>Full 288-frame (12s) 3D rig: Sit → Stand Up → 180° Turn → Barefoot Walk</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/thakur_hybrid_3d_front.png" alt="Hybrid 3D Front">
-      <div class="cap"><b>3D Rig — Front View</b><span>68-bone 3D rig with seamless baked face texture</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/thakur_hybrid_3d_three_quarter.png" alt="Hybrid 3D Three-Quarter">
-      <div class="cap"><b>3D Rig — 3/4 Turn View</b><span>True 3D camera rotation on 68-bone rig</span></div>
-    </div>
-  </div>
-
-  <h2>2. Reference Target &amp; Base 3D Renders</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="../Divine Glow in a Village Garden.png" alt="Reference Target">
-      <div class="cap"><b>Reference Target</b><span>Divine Glow in a Village Garden.png</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/thakur_finished_seated.png" alt="Hero Seated Render">
-      <div class="cap"><b>Hero Seated Render (Blender 5.3 EEVEE)</b><span>thakur_finished_seated.png</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/thakur_finished_face.png" alt="Face Close-Up">
-      <div class="cap"><b>Face &amp; Hair Close-Up</b><span>thakur_finished_face.png</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/thakur_finished_three_quarter.png" alt="Three-Quarter View">
-      <div class="cap"><b>Three-Quarter Portrait</b><span>thakur_finished_three_quarter.png</span></div>
-    </div>
-  </div>
-
-  <h2>2. Milestone 2 &amp; 4 — Rig Pose Test &amp; 4-Act Departure Sequence (288 Frames)</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="Previews/thakur_rig_pose_test.png" alt="Rig Pose Test">
-      <div class="cap"><b>68-Bone Child Rig Pose Test</b><span>Head tilt + 02_serene_smile morph + shawl sway</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act1_f024.png" alt="Act 1">
-      <div class="cap"><b>Act 1 (Frame 024) — Seated Contemplation</b><span>Sukhasana breathing, blinks, serene smile</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act2_f116.png" alt="Act 2">
-      <div class="cap"><b>Act 2 (Frame 116) — Rising Transition</b><span>Vertical lift &amp; torso anticipation</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act3_f180.png" alt="Act 3">
-      <div class="cap"><b>Act 3 (Frame 180) — 180° Turnaround</b><span>Stepped pivot toward village courtyard</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/act4_f252.png" alt="Act 4">
-      <div class="cap"><b>Act 4 (Frame 252) — Rear Departure</b><span>Receding into courtyard depth with cloth drag</span></div>
-    </div>
-  </div>
-
-  <h2>3. Reusable Asset Library (01_3D_Models/Asset_Library)</h2>
-  <div class="grid">
-    <div class="card">
-      <img src="Previews/asset_rural_village_set.png" alt="Rural Village Set">
-      <div class="cap"><b>Rural Village Set (73 Modular Objects)</b><span>Huts, fences, handpump, cart, lamps, benches, rocks</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/asset_rural_village_demo.png" alt="Rural Village Demo">
-      <div class="cap"><b>Rural Village Demo Layout (186 Objects)</b><span>Pre-staged village establishing shot</span></div>
-    </div>
-    <div class="card">
-      <img src="Previews/asset_howea_palm.png" alt="Howea Forsteriana Palm">
-      <div class="cap"><b>Howea Forsteriana Tropical Palms</b><span>Howea_f__A001 &amp; Howea_f__A002 (Blender native)</span></div>
-    </div>
-  </div>
-</main>
-
-<div id="viewerWrap">
-  <div id="hud">
-    <select id="modelSelect" style="background:#2a2418;color:#fff8e6;border:none;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px;">
-      <option value="lokenath_reference.glb" selected>Episode 1 — Baba Lokenath (Refined 3D)</option>
-      <option value="ep01_sc02_kaulipara.glb">Episode 1 — Scene 2: Kaulipara (Harnath's Wife &amp; Elder)</option>
-      <option value="thakur_hybrid_3d.glb">Balak Thakur — Refined 3D Rig</option>
-      <option value="thakur_animated_departure.glb">4-Act Animated Departure (288 Frames)</option>
-      <option value="thakur_child_reference_refined.glb">Reference Refined — Calm Seated</option>
-      <option value="ep01_lokenath_jogesh.glb">Episode 1 — Lokenath and Jogesh</option>
-      <option value="thakur_child_finished.glb">Base 3D Hero</option>
-    </select>
-    <button id="btnPlay">Pause</button>
-    <button class="alt" data-f="1">Act 1</button>
-    <button class="alt" data-f="92">Act 2</button>
-    <button class="alt" data-f="180">Act 3</button>
-    <button class="alt" data-f="230">Act 4</button>
-    <input id="scrubber" type="range" min="1" max="288" value="1">
-    <span id="frameLabel">Frame 1 / 288</span>
-  </div>
-</div>
-
-<script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-
-const btnGallery = document.getElementById("btnGallery");
-const btn3D = document.getElementById("btn3D");
-const galleryWrap = document.getElementById("galleryWrap");
-const viewerWrap = document.getElementById("viewerWrap");
-const btnPlay = document.getElementById("btnPlay");
-const scrubber = document.getElementById("scrubber");
-const frameLabel = document.getElementById("frameLabel");
-
-let initialized = false;
-let renderer, camera, controls, scene, mixer, actions = [], clipDuration = 12.0;
-let playing = true;
-let pendingFrame = null;
-const clock = new THREE.Clock();
-
-function seekFrame(frame) {
-  if (!mixer || actions.length === 0) {
-    // Automatically switch to the animated 4-Act departure model and seek once loaded!
-    const modelSelect = document.getElementById("modelSelect");
-    if (modelSelect && modelSelect.value !== "thakur_animated_departure.glb") {
-      pendingFrame = frame;
-      modelSelect.value = "thakur_animated_departure.glb";
-      modelSelect.dispatchEvent(new Event("change"));
-    }
-    return;
-  }
-  const clamped = Math.min(288, Math.max(1, Number(frame)));
-  const t = ((clamped - 1) / 287) * clipDuration;
-  actions.forEach((a) => {
-    a.paused = false;
-    a.time = t;
-  });
-  mixer.setTime(t);
-  mixer.update(0);
-  scrubber.value = Math.round(clamped);
-  frameLabel.textContent = "Frame " + Math.round(clamped) + " / 288";
-}
-
-function init3D() {
-  if (initialized) return;
-  initialized = true;
-  renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(viewerWrap.clientWidth, viewerWrap.clientHeight);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping;
-  viewerWrap.appendChild(renderer.domElement);
-
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xf6ebc2);
-  scene.add(new THREE.AmbientLight(0xfff6e5, 2.2));
-  const key = new THREE.DirectionalLight(0xfff5dc, 1.15);
-  key.position.set(1.4, 3.2, 3.6);
-  scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffd27a, 1.4);
-  rim.position.set(-1.0, 2.8, -2.5);
-  scene.add(rim);
-
-  camera = new THREE.PerspectiveCamera(36, viewerWrap.clientWidth / viewerWrap.clientHeight, 0.01, 100);
-  camera.position.set(0.1, 0.65, 2.1);
-  controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0, 0.42, 0);
-  controls.enableDamping = true;
-
-  const modelSelect = document.getElementById("modelSelect");
-  const loader = new GLTFLoader();
-  let currentRoot = null;
-
-  function frameFor(filename) {
-    if (filename.indexOf("lokenath") !== -1) {
-      camera.position.set(-0.05, 0.72, 2.7);
-      controls.target.set(-0.05, 0.38, 0.05);
-    } else {
-      camera.position.set(0.1, 0.65, 2.1);
-      controls.target.set(0, 0.42, 0);
-    }
-    controls.update();
-  }
-
-  function loadModel(filename) {
-    if (currentRoot) {
-      scene.remove(currentRoot);
-      currentRoot = null;
-    }
-    mixer = null;
-    actions = [];
-    frameLabel.textContent = "Loading...";
-    loader.load(filename + "?v=" + Date.now(), (gltf) => {
-      frameFor(filename);
-      currentRoot = gltf.scene;
-      currentRoot.traverse((o) => {
-        if (o.isMesh && o.material && o.name.startsWith("ThakurInk_")) {
-          o.material.side = THREE.FrontSide;
+    function seekFrame(frame) {
+      if (!mixer || actions.length === 0) {
+        // Automatically switch to the animated 4-Act departure model and seek once loaded!
+        const modelSelect = document.getElementById("modelSelect");
+        if (modelSelect && modelSelect.value !== "thakur_animated_departure.glb") {
+          pendingFrame = frame;
+          modelSelect.value = "thakur_animated_departure.glb";
+          modelSelect.dispatchEvent(new Event("change"));
         }
+        return;
+      }
+      const clamped = Math.min(288, Math.max(1, Number(frame)));
+      const t = ((clamped - 1) / 287) * clipDuration;
+      actions.forEach((a) => {
+        a.paused = false;
+        a.time = t;
       });
-      scene.add(currentRoot);
-      if (gltf.animations && gltf.animations.length > 0) {
-        mixer = new THREE.AnimationMixer(currentRoot);
-        actions = gltf.animations.map((clip) => {
-          const act = mixer.clipAction(clip);
-          act.play();
-          return act;
-        });
-        clipDuration = Math.max(...gltf.animations.map((c) => c.duration || 0), 12.0);
-        if (pendingFrame !== null) {
-          const targetF = pendingFrame;
-          pendingFrame = null;
-          seekFrame(targetF);
-        } else {
-          frameLabel.textContent = "Frame 1 / 288";
-        }
-      } else {
-        actions = [];
-        frameLabel.textContent = "Interactive 3D (Click Act 1–4 for 4-Act Animation)";
-      }
-    }, undefined, () => {
-      frameLabel.textContent = "Load error";
-    });
-  }
-
-  modelSelect.onchange = () => loadModel(modelSelect.value);
-  loadModel(modelSelect.value);
-
-  btnPlay.onclick = () => {
-    playing = !playing;
-    btnPlay.textContent = playing ? "Pause" : "Play";
-  };
-  scrubber.oninput = () => {
-    playing = false;
-    btnPlay.textContent = "Play";
-    seekFrame(Number(scrubber.value));
-  };
-  document.querySelectorAll("#hud button[data-f]").forEach((b) => {
-    b.onclick = () => seekFrame(Number(b.dataset.f));
-  });
-
-  addEventListener("resize", () => {
-    if (!viewerWrap.classList.contains("active")) return;
-    camera.aspect = viewerWrap.clientWidth / viewerWrap.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(viewerWrap.clientWidth, viewerWrap.clientHeight);
-  });
-
-  (function tick() {
-    requestAnimationFrame(tick);
-    const dt = clock.getDelta();
-    if (viewerWrap.classList.contains("active")) {
-      if (mixer && actions.length > 0 && playing) {
-        mixer.update(dt);
-        const cur = (actions[0].time % clipDuration) / clipDuration;
-        const f = Math.min(288, Math.max(1, Math.round(cur * 287) + 1));
-        scrubber.value = f;
-        frameLabel.textContent = "Frame " + f + " / 288";
-      }
-      controls.update();
-      renderer.render(scene, camera);
+      mixer.setTime(t);
+      mixer.update(0);
+      scrubber.value = Math.round(clamped);
+      frameLabel.textContent = "Frame " + Math.round(clamped) + " / 288";
     }
-  })();
-}
 
-btnGallery.onclick = () => {
-  btnGallery.classList.add("active"); btn3D.classList.remove("active");
-  galleryWrap.classList.remove("hidden"); viewerWrap.classList.remove("active");
-};
-btn3D.onclick = () => {
-  btn3D.classList.add("active"); btnGallery.classList.remove("active");
-  galleryWrap.classList.add("hidden"); viewerWrap.classList.add("active");
-  init3D();
-};
+    function init3D() {
+      if (initialized) return;
+      initialized = true;
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setSize(viewerWrap.clientWidth, viewerWrap.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.NoToneMapping;
+      viewerWrap.appendChild(renderer.domElement);
 
-document.querySelectorAll("video").forEach((v) => {
-  v.addEventListener("error", () => {
-    const card = v.closest(".card");
-    if (card) card.remove();
-  });
-});
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf6ebc2);
+      scene.add(new THREE.AmbientLight(0xfff6e5, 2.2));
+      const key = new THREE.DirectionalLight(0xfff5dc, 1.15);
+      key.position.set(1.4, 3.2, 3.6);
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffd27a, 1.4);
+      rim.position.set(-1.0, 2.8, -2.5);
+      scene.add(rim);
 
-if (location.hash === "#3d") btn3D.click();
-</script>
+      camera = new THREE.PerspectiveCamera(36, viewerWrap.clientWidth / viewerWrap.clientHeight, 0.01, 100);
+      camera.position.set(0.1, 0.65, 2.1);
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 0.42, 0);
+      controls.enableDamping = true;
+
+      const modelSelect = document.getElementById("modelSelect");
+      const loader = new GLTFLoader();
+      let currentRoot = null;
+
+      function frameFor(filename) {
+        if (filename.indexOf("lokenath") !== -1) {
+          camera.position.set(-0.05, 0.72, 2.7);
+          controls.target.set(-0.05, 0.38, 0.05);
+        } else {
+          camera.position.set(0.1, 0.65, 2.1);
+          controls.target.set(0, 0.42, 0);
+        }
+        controls.update();
+      }
+
+      function loadModel(filename) {
+        if (currentRoot) {
+          scene.remove(currentRoot);
+          currentRoot = null;
+        }
+        mixer = null;
+        actions = [];
+        frameLabel.textContent = "Loading...";
+        loader.load(filename + "?v=" + Date.now(), (gltf) => {
+          frameFor(filename);
+          currentRoot = gltf.scene;
+          currentRoot.traverse((o) => {
+            if (o.isMesh && o.material && o.name.startsWith("ThakurInk_")) {
+              o.material.side = THREE.FrontSide;
+            }
+          });
+          scene.add(currentRoot);
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(currentRoot);
+            actions = gltf.animations.map((clip) => {
+              const act = mixer.clipAction(clip);
+              act.play();
+              return act;
+            });
+            clipDuration = Math.max(...gltf.animations.map((c) => c.duration || 0), 12.0);
+            if (pendingFrame !== null) {
+              const targetF = pendingFrame;
+              pendingFrame = null;
+              seekFrame(targetF);
+            } else {
+              frameLabel.textContent = "Frame 1 / 288";
+            }
+          } else {
+            actions = [];
+            frameLabel.textContent = "Interactive 3D (Click Act 1–4 for 4-Act Animation)";
+          }
+        }, undefined, () => {
+          frameLabel.textContent = "Load error";
+        });
+      }
+
+      modelSelect.onchange = () => loadModel(modelSelect.value);
+      loadModel(modelSelect.value);
+
+      btnPlay.onclick = () => {
+        playing = !playing;
+        btnPlay.textContent = playing ? "Pause" : "Play";
+      };
+      scrubber.oninput = () => {
+        playing = false;
+        btnPlay.textContent = "Play";
+        seekFrame(Number(scrubber.value));
+      };
+      document.querySelectorAll("#hud button[data-f]").forEach((b) => {
+        b.onclick = () => seekFrame(Number(b.dataset.f));
+      });
+
+      addEventListener("resize", () => {
+        if (!viewerWrap.classList.contains("active")) return;
+        camera.aspect = viewerWrap.clientWidth / viewerWrap.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(viewerWrap.clientWidth, viewerWrap.clientHeight);
+      });
+
+      (function tick() {
+        requestAnimationFrame(tick);
+        const dt = clock.getDelta();
+        if (viewerWrap.classList.contains("active")) {
+          if (mixer && actions.length > 0 && playing) {
+            mixer.update(dt);
+            const cur = (actions[0].time % clipDuration) / clipDuration;
+            const f = Math.min(288, Math.max(1, Math.round(cur * 287) + 1));
+            scrubber.value = f;
+            frameLabel.textContent = "Frame " + f + " / 288";
+          }
+          controls.update();
+          renderer.render(scene, camera);
+        }
+      })();
+    }
+
+    btnGallery.onclick = () => {
+      btnGallery.classList.add("active"); btn3D.classList.remove("active");
+      galleryWrap.classList.remove("hidden"); viewerWrap.classList.remove("active");
+    };
+    btn3D.onclick = () => {
+      btn3D.classList.add("active"); btnGallery.classList.remove("active");
+      galleryWrap.classList.add("hidden"); viewerWrap.classList.add("active");
+      init3D();
+    };
+
+    document.querySelectorAll("video").forEach((v) => {
+      v.addEventListener("error", () => {
+        const card = v.closest(".card");
+        if (card) card.remove();
+      });
+    });
+
+    if (location.hash === "#3d") btn3D.click();
+  </script>
 </body>
+
 </html>
