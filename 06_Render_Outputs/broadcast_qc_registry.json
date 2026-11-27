@@ -1,6 +1,6 @@
 {
   "project": "Param Bismoy Balak Thakur (2.5D Multiplane + Hybrid 3D Ghibli Pipeline)",
-  "timestamp": "2026-11-27T06:33:19",
+  "timestamp": "2026-11-27T08:30:50",
   "overall_pass": true,
   "deliverables": {
     "mp4_1080p": "06_Render_Outputs\\1080p_MP4\\THAKUR_25D_GHIBLI_HERO.mp4",
@@ -37,7 +37,7 @@
     },
     "gate_7_preview_gif": {
       "pass": true,
-      "size_kb": 17282.2
+      "size_kb": 17307.4
     },
     "gate_8_registry_updated": {
       "pass": true,

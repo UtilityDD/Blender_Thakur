@@ -180,91 +180,94 @@ def _build_25d_rig_and_bind(thakur_card):
     return arm_obj
 
 
-def _build_gpv3_blinking_eyes(arm_obj):
-    """Add native Blender 5.3 Grease Pencil (GPv3) skin-toned eyelid cover + warm-sepia
-    closed-eye calm smile arcs parented to head_sway, blinking smoothly at frames 36 & 102!
+def _make_blinking_thakur_material(name):
+    """3-stage natural Studio Ghibli blink shader on Layer1_Thakur_Hero:
+    Open -> Half-Blink -> Calm Closed -> Half-Blink -> Open (pixel-locked to 2.5D rig!).
     """
-    # Eye positions on the y=0 plane (relative to head_sway bone tail at (-0.05, 0.0, 0.72)!):
-    # Left viewer eye: world (-0.118, -0.012, 0.448) -> local (-0.068, -0.012, -0.272)
-    # Right viewer eye: world (+0.048, -0.012, 0.449) -> local (+0.098, -0.012, -0.271)
-    eye_specs = (
-        ("GP_Blink_L", -0.068, -0.272),
-        ("GP_Blink_R", 0.098, -0.271),
+    img_open = bpy.data.images.load(str(LAYERS / "layer1_thakur_hero.png"), check_existing=True)
+    img_half = bpy.data.images.load(str(LAYERS / "layer1_thakur_hero_halfblink.png"), check_existing=True)
+    img_closed = bpy.data.images.load(str(LAYERS / "layer1_thakur_hero_closed.png"), check_existing=True)
+
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    if hasattr(mat, "surface_render_method"):
+        mat.surface_render_method = "BLENDED"
+    if hasattr(mat, "blend_method"):
+        try:
+            mat.blend_method = "BLEND"
+        except Exception:
+            pass
+
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    nodes.clear()
+    out = nodes.new("ShaderNodeOutputMaterial")
+
+    t_open = nodes.new("ShaderNodeTexImage")
+    t_open.image = img_open
+    t_open.extension = "CLIP"
+
+    t_half = nodes.new("ShaderNodeTexImage")
+    t_half.image = img_half
+    t_half.extension = "CLIP"
+
+    t_closed = nodes.new("ShaderNodeTexImage")
+    t_closed.image = img_closed
+    t_closed.extension = "CLIP"
+
+    mix_half = nodes.new("ShaderNodeMix")
+    mix_half.data_type = "RGBA"
+    mix_half.name = "Blink_Half_Mix"
+    mix_half.inputs["Factor"].default_value = 0.0
+    links.new(t_open.outputs["Color"], mix_half.inputs["A"])
+    links.new(t_half.outputs["Color"], mix_half.inputs["B"])
+
+    mix_closed = nodes.new("ShaderNodeMix")
+    mix_closed.data_type = "RGBA"
+    mix_closed.name = "Blink_Closed_Mix"
+    mix_closed.inputs["Factor"].default_value = 0.0
+    links.new(mix_half.outputs["Result"], mix_closed.inputs["A"])
+    links.new(t_closed.outputs["Color"], mix_closed.inputs["B"])
+
+    # Keyframe 2 natural meditative Ghibli blinks over 144 frames (6.0s @ 24 FPS):
+    # Blink 1: f37(open) -> f38(half) -> f39-41(closed) -> f42(half) -> f43(open)
+    # Blink 2: f103(open) -> f104(half) -> f105-107(closed) -> f108(half) -> f109(open)
+    blink_schedule = (
+        (1, 0.0, 0.0),
+        (37, 0.0, 0.0), (38, 1.0, 0.0), (39, 0.0, 1.0), (41, 0.0, 1.0), (42, 1.0, 0.0), (43, 0.0, 0.0),
+        (103, 0.0, 0.0), (104, 1.0, 0.0), (105, 0.0, 1.0), (107, 0.0, 1.0), (108, 1.0, 0.0), (109, 0.0, 0.0),
+        (144, 0.0, 0.0),
     )
+    for f, f_half, f_closed in blink_schedule:
+        mix_half.inputs["Factor"].default_value = f_half
+        mix_half.inputs["Factor"].keyframe_insert(data_path="default_value", frame=f)
+        mix_closed.inputs["Factor"].default_value = f_closed
+        mix_closed.inputs["Factor"].keyframe_insert(data_path="default_value", frame=f)
 
-    # Skin-patch & warm-sepia closed lash curve meshes (ultra-reliable across GPv3/EEVEE)
-    skin_mat = bpy.data.materials.new("M_Blink_Skin")
-    skin_mat.use_nodes = True
-    sn = skin_mat.node_tree.nodes
-    sl = skin_mat.node_tree.links
-    sn.clear()
-    sout = sn.new("ShaderNodeOutputMaterial")
-    sem = sn.new("ShaderNodeEmission")
-    sem.inputs["Color"].default_value = (0.94, 0.71, 0.49, 1.0)
-    sem.inputs["Strength"].default_value = 1.0
-    sl.new(sem.outputs["Emission"], sout.inputs["Surface"])
+    # Keep keyframes stepped/crisp so half-blink & closed frames stay razor-sharp (zero ghost double-iris!)
+    if mat.node_tree.animation_data and mat.node_tree.animation_data.action:
+        try:
+            for fc in mat.node_tree.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "CONSTANT"
+        except Exception:
+            pass
 
-    lash_mat = bpy.data.materials.new("M_Blink_Lash")
-    lash_mat.use_nodes = True
-    ln = lash_mat.node_tree.nodes
-    ll = lash_mat.node_tree.links
-    ln.clear()
-    lout = ln.new("ShaderNodeOutputMaterial")
-    lem = ln.new("ShaderNodeEmission")
-    lem.inputs["Color"].default_value = (0.14, 0.075, 0.045, 1.0)
-    lem.inputs["Strength"].default_value = 1.0
-    ll.new(lem.outputs["Emission"], lout.inputs["Surface"])
+    emit = nodes.new("ShaderNodeEmission")
+    emit.inputs["Strength"].default_value = 1.0
+    links.new(mix_closed.outputs["Result"], emit.inputs["Color"])
 
-    blink_objs = []
-    for name, ex, ez in eye_specs:
-        # Soft almond skin eyelid cover
-        bm = bmesh.new()
-        bmesh.ops.create_circle(bm, cap_ends=True, radius=1.0, segments=24)
-        for v in bm.verts:
-            v.co = (ex + v.co.x * 0.056, -0.012, ez + v.co.y * 0.032)
-        m = bpy.data.meshes.new(name + "_Patch_Mesh")
-        bm.to_mesh(m)
-        bm.free()
-        patch = bpy.data.objects.new(name + "_Patch", m)
-        bpy.context.scene.collection.objects.link(patch)
-        patch.data.materials.append(skin_mat)
+    tr = nodes.new("ShaderNodeBsdfTransparent")
+    mix_a = nodes.new("ShaderNodeMixShader")
+    links.new(t_open.outputs["Alpha"], mix_a.inputs["Fac"])
+    links.new(tr.outputs["BSDF"], mix_a.inputs[1])
+    links.new(emit.outputs["Emission"], mix_a.inputs[2])
+    links.new(mix_a.outputs["Shader"], out.inputs["Surface"])
+    return mat
 
-        # Graceful downward-curved closed lash arc
-        bm2 = bmesh.new()
-        nu = 16
-        top_row, bot_row = [], []
-        for i in range(nu):
-            u = i / (nu - 1) - 0.5
-            x = ex + u * 0.105
-            z_arc = ez - 0.008 + (u * u) * 0.045
-            thick = 0.0065 * (1.0 - abs(u) * 1.4)
-            top_row.append(bm2.verts.new((x, -0.016, z_arc + thick)))
-            bot_row.append(bm2.verts.new((x, -0.016, z_arc - thick)))
-        for i in range(nu - 1):
-            bm2.faces.new((bot_row[i], bot_row[i + 1], top_row[i + 1], top_row[i]))
-        m2 = bpy.data.meshes.new(name + "_Arc_Mesh")
-        bm2.to_mesh(m2)
-        bm2.free()
-        arc = bpy.data.objects.new(name + "_Arc", m2)
-        bpy.context.scene.collection.objects.link(arc)
-        arc.data.materials.append(lash_mat)
 
-        for o in (patch, arc):
-            o.parent = arm_obj
-            o.parent_type = "BONE"
-            o.parent_bone = "head_sway"
-            # Keyframe visibility only during crisp 4-frame blinks (frames 36-39 & 102-105)
-            for f, hidden in (
-                (1, True), (35, True), (36, False), (39, False), (40, True),
-                (101, True), (102, False), (105, False), (106, True),
-            ):
-                o.hide_render = hidden
-                o.hide_viewport = hidden
-                o.keyframe_insert(data_path="hide_render", frame=f)
-                o.keyframe_insert(data_path="hide_viewport", frame=f)
-            blink_objs.append(o)
-
-    # Also add a native Blender 5.3 GPv3 Grease Pencil container layer ready for custom hand-drawn FX
+def _build_gpv3_blinking_eyes(arm_obj):
+    """Keep a clean GPv3 container layer parented to head_sway for custom hand-drawn FX."""
     try:
         gp_data = bpy.data.grease_pencils.new("GPv3_Facial_Animation")
         gp_obj = bpy.data.objects.new("GPv3_Facial_Animation", gp_data)
@@ -276,8 +279,7 @@ def _build_gpv3_blinking_eyes(arm_obj):
         gp_obj.parent_bone = "head_sway"
     except Exception:
         pass
-
-    return blink_objs
+    return []
 
 
 def _build_3d_golden_bokeh():
@@ -371,7 +373,7 @@ def main():
     bg.data.materials.append(_make_image_material("M_BG_Garden", LAYERS / "layer0_bg_garden_inpainted.png", use_alpha=False))
 
     thakur = _make_subdivided_card("Layer1_Thakur_Hero", PLANE_W, PLANE_H, nx=24, nz=24, y_pos=0.0)
-    thakur.data.materials.append(_make_image_material("M_Thakur_25D", LAYERS / "layer1_thakur_hero.png", use_alpha=True))
+    thakur.data.materials.append(_make_blinking_thakur_material("M_Thakur_25D"))
 
     bam_l = _make_subdivided_card("Layer2_FG_Bamboo_L", PLANE_W, PLANE_H, nx=1, nz=1, y_pos=-0.38)
     bam_l.data.materials.append(_make_image_material("M_FG_Bamboo_L", LAYERS / "layer2_fg_bamboo_L.png", use_alpha=True))
@@ -412,7 +414,7 @@ def main():
     PREVIEWS.mkdir(parents=True, exist_ok=True)
     for f, fname in (
         (1, "ghibli_25d_f001_calm.png"),
-        (37, "ghibli_25d_f037_blink.png"),
+        (40, "ghibli_25d_f037_blink.png"),
         (120, "ghibli_25d_f120_parallax.png"),
     ):
         scene.frame_set(f)
